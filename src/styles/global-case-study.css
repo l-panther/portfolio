@@ -108,7 +108,7 @@ img {
 ========================================================= */
 
 header {
-  padding: 30px 24px;
+  padding: 0;
 }
 
 .head-row {
@@ -356,7 +356,7 @@ header {
 }
 
 .btn-outline {
-  background: transparent;
+  background: var(--bg);
   border-color: var(--navy);
   color: var(--navy);
 }
@@ -713,7 +713,7 @@ footer p {
 }
 
 footer span {
-  color: var(--blue);
+  color: var(--navy-deep);
 }
 
 
@@ -809,10 +809,6 @@ footer span {
   /* -------------------------
      HEADER
   -------------------------- */
-
-  header {
-    padding: 18px;
-  }
 
   .logo {
     width: 36px;
