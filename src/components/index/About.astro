@@ -1,57 +1,73 @@
 ---
-import { COMPANY_NAME} from '../../lib/config.js';
-import Skills from "../../components/index/Skills.astro";
+import Skills from '../../components/index/Skills.astro';
+import Technologies from '../../components/index/Technologies.astro';
+import Education from './Education.astro';
 ---
 
-<!-- About me -->
-<section class="about" id="about">
-  <div class="about-grid">
+<section class="about" id="about" aria-labelledby="about-heading">
 
-    
-    <div class="reveal left">
+  <div class="about-grid wrap">
+
+    <!-- ABOUT CONTENT -->
+    <div class="about-content reveal left">
+
       <span class="eyebrow">Behind the Work</span>
-    
-      <h2>A little bit <span class="glow-blue">About me</span></h2>
-    
+
+      <h2 id="about-heading">
+        A little bit <span class="glow-blue">About me</span>
+      </h2>
+
       <p>
         I'm a <strong>web developer and visual creator</strong> with a passion for building modern, responsive websites and engaging digital experiences. I enjoy combining clean code, thoughtful design, and creative problem-solving to bring ideas to life.
       </p>
-    
+
       <p>
         My interests extend beyond <strong>web development into UI/UX design, digital artwork, and 3D modelling</strong>. I'm naturally curious and enjoy exploring new technologies, developing my skills, and experimenting with different techniques to create work that is both functional and visually appealing.
       </p>
-    
+
       <p>
-        Alongside my digital projects, I work professionally as a <strong>painter and decorator</strong>. This gives me another opportunity to work creatively with colour, texture, composition, and attention to detail, bringing the same care and dedication to both my digital and practical work.
+        Alongside my digital projects, I work professionally as a <a
+          href="https://l-panther.github.io/painter-decorator/"
+          class="portfolio-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          painter and decorator
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>.
+        This gives me another opportunity to work creatively with colour,
+        texture, composition and attention to detail, bringing the same
+        care and dedication to both my digital and practical work.
       </p>
-    
-      <a
-        href="https://l-panther.github.io/painter-decorator/"
-        class="portfolio-link"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="portfolio-link-icon" aria-hidden="true">✦</span>
-        <span>View My Painting & Decorating Work</span>
-        <span class="portfolio-link-arrow" aria-hidden="true">↗</span>
-      </a>
+
     </div>
-  
+
+    <!-- SKILLS -->
     <div class="about-skills reveal right" style="--d:.1s">
       <Skills />
     </div>
+
+    <!-- EDUCATION: FULL GRID WIDTH -->
+    <div class="about-education">
+      <Education />
+    </div>
+  
+    <!-- EDUCATION: FULL GRID WIDTH -->
+    <div class="about-education">
+      <Technologies />
+    </div>
+
   </div>
+
 </section>
 
-
 <style>
-
 /* =========================================================
    ABOUT
 ========================================================= */
+
 #about {
-  background:
-  linear-gradient(
+  background: linear-gradient(
     rgb(10, 18, 30),
     var(--bg)
   );
@@ -59,60 +75,66 @@ import Skills from "../../components/index/Skills.astro";
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: center;
-  gap: 60px;
+  column-gap: 60px;
+  row-gap: 48px;
 
-  max-width: 1180px;
   margin: 0 auto;
 }
 
-.about-photo {
+.about-content,
+.about-skills {
   min-width: 0;
-  overflow: visible;
-  border-radius: 0;
 }
 
-.about h2 {
-  margin-bottom: 26px;
-
-  color: var(--text-bright);
-
-  font-size: clamp(26px, 3.4vw, 36px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.about p {
+.about-content p {
   margin-bottom: 18px;
-
   color: var(--muted);
   font-size: 15px;
+  line-height: 1.75;
 }
+
+/* =========================================================
+   EDUCATION
+========================================================= */
+
+.about-education {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   PORTFOLIO LINK
+========================================================= */
 
 .portfolio-link {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  min-height: 44px;
   margin-top: 1.25rem;
-  color: #6ba3d6;
+
+  color: var(--blue-brighter);
   font-size: 0.875rem;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
   transition: color 0.2s ease;
 }
 
 .portfolio-link:hover {
-  color: #1d65b1;
+  color: #a5c9eb;
 }
 
-.portfolio-link-icon {
+.portfolio-link-icon,
+.portfolio-link-arrow {
   font-size: 1rem;
 }
 
 .portfolio-link-arrow {
-  font-size: 1rem;
   transition: transform 0.2s ease;
 }
 
@@ -120,48 +142,64 @@ import Skills from "../../components/index/Skills.astro";
   transform: translate(2px, -2px);
 }
 
+.portfolio-link:focus-visible {
+  outline: 2px solid var(--blue-brighter);
+  outline-offset: 4px;
+}
+
+.about-technologies,
+.about-education {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
 
 /* =========================================================
-   TABLET - STACKED
+   TABLET
 ========================================================= */
 
 @media (max-width: 860px) {
-
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 3rem;
+    gap: 40px;
   }
 
-  .abot-skills,
-  .abot-skills .wrap {
+  .about-skills,
+  .about-skills :global(.wrap) {
     width: 100%;
     max-width: none;
   }
 }
 
+/* =========================================================
+   MOBILE
+========================================================= */
+
 @media (max-width: 600px) {
-
-  /* About */
-
   .about-grid {
     gap: 32px;
   }
 
   .about h2 {
     margin-bottom: 20px;
-
     font-size: 25px;
   }
 
-  .about p {
+  .about-content p {
     margin-bottom: 16px;
-
     font-size: 14px;
   }
+}
 
-  .about-photo {
-    width: 100%;
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-link,
+  .portfolio-link-arrow {
+    transition: none;
+  }
+
+  .portfolio-link:hover .portfolio-link-arrow {
+    transform: none;
   }
 }
 </style>
