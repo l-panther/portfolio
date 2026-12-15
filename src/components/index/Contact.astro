@@ -1,7 +1,11 @@
-<section class="contact" id="contact">
-  <div class="contact-grid">
+<section
+  class="contact"
+  id="contact"
+  aria-labelledby="contact-heading"
+>
+  <div class="contact-grid wrap">
     <div class="contact-left reveal left">
-      <h2>Let's <span class="glow-blue">Work</span> Together</h2>
+      <h2 class="contact-heading">Let's <span class="glow-blue">Work</span> Together</h2>
       <p>I'm open to freelance work, collaborations, or full-time roles. If you have an idea or project, let's talk.</p>
       <ul class="contact-links">
 
@@ -93,6 +97,8 @@
           minlength="2"
           maxlength="80"
           autocomplete="name"
+          aria-describedby="nameError"
+          aria-invalid="false"
           required
         >
       
@@ -123,13 +129,15 @@
           rows="4"
           minlength="10"
           maxlength="500"
+          aria-describedby="messageError charCount"
+          aria-invalid="false"
           required
         ></textarea>
-      
+
         <div class="message-meta">
           <small class="field-error" id="messageError"></small>
           <small class="char-count" id="charCount">
-            2000 characters remaining
+            500 characters remaining
           </small>
         </div>
       </div>
@@ -161,55 +169,43 @@
   </div>
 </section>
 
-
 <style>
-  
-/* =========================================================
-   CONTACT
-========================================================= */
 
-.contact {
-  background: var(--bg-hero);
-}
+/* =========================================================
+   CONTACT LAYOUT
+========================================================= */
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 60px;
-
-  max-width: 1080px;
-  margin: 0 auto;
+  align-items: start;
 }
 
 .contact h2 {
   margin-bottom: 20px;
-
-  color: var(--text-bright);
-
-  font-size: clamp(28px, 3.6vw, 40px);
-  font-weight: 800;
-  text-transform: uppercase;
 }
 
 .contact-left > p {
-  max-width: 340px;
+  max-width: 540px;
   margin-bottom: 30px;
 
   color: var(--muted);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 
-/* Contact / social links */
+/* =========================================================
+   CONTACT / SOCIAL LINKS
+========================================================= */
 
 .contact-links {
+  display: grid;
+  gap: 12px;
+
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.contact-links li {
-  margin-bottom: 16px;
 }
 
 .contact-links a {
@@ -217,8 +213,12 @@
   align-items: center;
   gap: 14px;
 
+  min-height: 44px;
+  max-width: 100%;
+
   color: var(--text);
-  font-size: 14.5px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
 
   transition: color 0.2s ease;
 }
@@ -232,7 +232,6 @@
   place-items: center;
 
   flex: 0 0 36px;
-
   width: 36px;
   height: 36px;
 
@@ -242,18 +241,15 @@
   color: var(--blue-brighter);
 
   transition:
-    color 0.2s ease,
     border-color 0.2s ease,
     background 0.2s ease;
 }
 
 .contact-links .ic svg {
   display: block;
-
   width: 17px;
   height: 17px;
-
-  fill: var(--blue-brighter);
+  fill: currentColor;
 }
 
 .contact-links a:hover .ic {
@@ -262,7 +258,18 @@
 }
 
 
-/* Contact form */
+/* =========================================================
+   CONTACT FORM
+========================================================= */
+
+.contact form {
+  min-width: 0;
+  padding: 30px;
+
+  background: var(--bg-hero);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
 
 .field {
   margin-bottom: 26px;
@@ -270,75 +277,105 @@
 
 .field label {
   display: block;
-
   margin-bottom: 10px;
 
-  color: var(--muted);
-  font-size: 13.5px;
+  color: var(--text);
+  font-size: 0.875rem;
 }
 
 .field input,
 .field textarea {
+  display: block;
+
   width: 100%;
+  min-height: 44px;
   padding: 6px 2px 12px;
 
   background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border-soft);
-  outline: none;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
 
   color: var(--text-bright);
+  font: inherit;
+  font-size: 1rem;
 
-  font-family: inherit;
-  font-size: 15px;
-
-  resize: none;
-
-  transition: border-color 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 
-.field input:focus,
-.field textarea:focus {
-  border-color: var(--blue);
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
 }
 
-.contact form {
-  padding: 30px;
-
-  background: rgba(12, 17, 25, 0.45);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: #ff7474;
 }
 
 .contact form .btn {
   width: 100%;
+  min-height: 44px;
   margin-top: 6px;
 }
 
+.contact form .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   FORM VALIDATION
+========================================================= */
+
 .hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  display: none;
 }
 
 .field-error {
   display: block;
   min-height: 18px;
   margin-top: 6px;
-  font-size: 0.8rem;
+
   color: #ff7474;
+  font-size: 0.8rem;
 }
 
 .field input.invalid,
-.field textarea.invalid {
+.field textarea.invalid,
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
   border-color: #ff7474;
 }
 
-/* =========================
+
+/* =========================================================
+   CHARACTER COUNTER
+========================================================= */
+
+.message-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px 15px;
+}
+
+.char-count {
+  margin-top: 6px;
+  margin-left: auto;
+
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+
+/* =========================================================
    FORM STATUS
-========================= */
+========================================================= */
 
 .form-alert {
   display: flex;
@@ -349,8 +386,9 @@
   padding: 12px 14px;
 
   border-radius: 8px;
+
   font-size: 0.9rem;
-  line-height: 1.4;
+  line-height: 1.5;
 
   opacity: 1;
   transition: opacity 0.3s ease;
@@ -376,140 +414,50 @@
   display: none;
 }
 
-/* =========================
-   DYNAMIC STATUS BADGES
-   Must be global in Astro
-========================= */
 
-:global(.status-icon) {
+/* Dynamically generated status icons */
+
+.form-alert :global(.status-icon) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  width: 26px;
-  height: 26px;
   flex: 0 0 26px;
-
-  border-radius: 50%;
-}
-
-:global(.status-icon.success-icon) {
-  background: #8b983e;
-}
-
-:global(.status-icon.error-icon) {
-  background: #dc3545;
-}
-
-:global(.status-icon svg) {
-  display: block;
-  width: 17px;
-  height: 17px;
-}
-
-
-/* =========================
-   FORM
-========================= */
-
-.hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.field-error {
-  display: block;
-  min-height: 18px;
-  margin-top: 6px;
-
-  font-size: 0.8rem;
-  color: #ff7474;
-}
-
-.field input.invalid,
-.field textarea.invalid {
-  border-color: #ff7474;
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* Error badge */
-.status-icon.error-icon {
-  background: #dc3545;
-}
-
-.form-alert.error {
-  color: #ff8585;
-  background: rgba(220, 53, 69, 0.1);
-  border: 1px solid rgba(220, 53, 69, 0.4);
-}
-
-.status-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
   width: 26px;
   height: 26px;
-  min-width: 26px;
 
   border-radius: 50%;
   color: #fff;
 }
 
-.success-icon {
+.form-alert :global(.success-icon) {
   background: #8b983e;
 }
 
-.error-icon {
+.form-alert :global(.error-icon) {
   background: #dc3545;
 }
 
-.status-icon svg {
+.form-alert :global(.status-icon svg) {
   display: block;
   width: 17px;
   height: 17px;
 }
 
-.message-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 15px;
-}
-
-.char-count {
-  margin-top: 6px;
-  margin-left: auto;
-  flex-shrink: 0;
-
-  font-size: 0.75rem;
-  color: var(--muted);
-  opacity: 0.75;
-}
-
 
 /* =========================================================
-   SMALL TABLET
+   TABLET
 ========================================================= */
 
 @media (max-width: 860px) {
 
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
+
 }
+
 
 /* =========================================================
    MOBILE
@@ -517,43 +465,28 @@
 
 @media (max-width: 600px) {
 
-  
-  /* Contact */
-
   .contact-grid {
-    gap: 35px;
-  }
-
-  .contact h2 {
-    font-size: 26px;
+    gap: 32px;
   }
 
   .contact-left > p {
     margin-bottom: 22px;
-
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
-  .contact-links li {
-    margin-bottom: 11px;
+  .contact-links {
+    gap: 8px;
   }
 
   .contact-links a {
-    display: inline-flex;
-    align-items: center;
-
     gap: 10px;
-
-    font-size: 13px;
+    font-size: 0.875rem;
   }
 
   .contact-links .ic {
-    flex: 0 0 30px;
-
-    width: 30px;
-    height: 30px;
-
-    font-size: 13px;
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
   }
 
   .contact form {
@@ -565,20 +498,28 @@
   }
 
   .field label {
-    margin-bottom: 7px;
-    font-size: 12.5px;
+    margin-bottom: 8px;
   }
 
-  .field input,
-  .field textarea {
-    font-size: 14px;
-  }
-
-  .contact form .btn {
-    width: auto;
-    min-width: 130px;
-  }
 }
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-links a,
+  .contact-links .ic,
+  .field input,
+  .field textarea,
+  .form-alert {
+    transition: none;
+  }
+
+}
+
 </style>
 
 
@@ -619,16 +560,53 @@
     // ---------------------------------
     // CLEAR VALIDATION ERRORS
     // ---------------------------------
-    function clearErrors() {
-      nameError.textContent = "";
-      emailError.textContent = "";
-      messageError.textContent = "";
+    function validateForm() {
+      clearErrors();
 
-      nameInput.classList.remove("invalid");
-      emailInput.classList.remove("invalid");
-      messageInput.classList.remove("invalid");
+      let valid = true;
 
-      status.hidden = true;
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+
+      // Name
+      if (name.length < 2) {
+        nameError.textContent = "Please enter your name.";
+        nameInput.classList.add("invalid");
+        nameInput.setAttribute("aria-invalid", "true");
+        valid = false;
+      }
+
+      // Email
+      if (!email) {
+        emailError.textContent = "Please enter your email address.";
+        emailInput.classList.add("invalid");
+        emailInput.setAttribute("aria-invalid", "true");
+        valid = false;
+
+      } else if (!emailInput.validity.valid) {
+        emailError.textContent = "Please enter a valid email address.";
+        emailInput.classList.add("invalid");
+        emailInput.setAttribute("aria-invalid", "true");
+        valid = false;
+      }
+
+      // Message
+      if (message.length < 10) {
+        messageError.textContent =
+          "Please enter at least 10 characters.";
+
+        messageInput.classList.add("invalid");
+        messageInput.setAttribute("aria-invalid", "true");
+        valid = false;
+      }
+
+      // Focus the first invalid field
+      if (!valid) {
+        form.querySelector('[aria-invalid="true"]')?.focus();
+      }
+
+      return valid;
     }
 
 
@@ -831,6 +809,7 @@
       input.addEventListener("input", () => {
 
         input.classList.remove("invalid");
+        input.removeAttribute("aria-invalid");
 
         const error = input
           .closest(".field")
@@ -839,6 +818,7 @@
         if (error) {
           error.textContent = "";
         }
+
       });
 
     });
