@@ -61,66 +61,6 @@
 
   {
     "id": 2,
-    "title": "Diabetes",
-    "subtitle": "Information Platform",
-    "image": "diabetes",
-    "slug": "diabetes",
-
-    "description": "An accessible diabetes information platform combining clear health guidance with an interactive tool that helps users understand potential risk factors.",
-
-    "statement": "A clear and approachable health-information experience designed to make diabetes guidance and interactive risk information easier to understand.",
-
-    "problem": [
-      "Health information websites can quickly become overwhelming when large amounts of text, terminology, and interactive content are presented without a clear hierarchy.",
-      "The challenge was to organise diabetes information and the interactive assessment in a way that remained approachable, readable, and easy to use across different devices."
-    ],
-
-    "solution": [
-      "The content was divided into clearly defined sections so users can move between general information, symptoms, prevention, management guidance, and the interactive assessment without unnecessary complexity.",
-      "The assessment uses straightforward inputs and clear feedback, while responsive layouts ensure that information remains readable and controls remain easy to use on smaller screens."
-    ],
-
-    "design": [
-      "The visual design uses a calm health-focused palette with deep teal, soft green, and light neutral surfaces. Strong headings and generous spacing establish a clear hierarchy, while bordered cards divide diabetes information into manageable sections without making the page feel visually dense.",
-      "The interactive BMI assessment is given a distinct visual treatment so it remains separate from the surrounding educational content, with results presented as clear feedback. Across the wider page, information cards, health guidance, and supporting content follow a consistent visual system that adapts naturally to smaller screens."
-    ],
-
-    "designPoints": [
-      {
-        "title": "Focused assessment",
-        "text": "Gives the interactive BMI assessment a distinct visual area so users can immediately identify where to begin."
-      },
-      {
-        "title": "Clear result feedback",
-        "text": "Presents assessment results in a simple visual format that separates the outcome from supporting health information."
-      },
-      {
-        "title": "Structured health content",
-        "text": "Breaks detailed health information into clearly defined cards and sections to make content easier to scan."
-      }
-    ],
-
-    "designSvg": "diabetes",
-
-    "development": [
-      "The platform was developed using lightweight front-end technologies to maintain fast loading and responsive behaviour.",
-      "JavaScript handles the interactive assessment and calculations, while semantic HTML and responsive CSS provide a structured and accessible foundation."
-    ],
-
-    "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap", "Krita"],
-
-    "outcome": [
-      "The finished platform presents diabetes information in a clearer and more approachable format while providing an interactive way for users to explore potential risk factors.",
-      "The project demonstrates how thoughtful information hierarchy and focused interaction design can make health-related content easier to navigate."
-    ],
-
-    "link": "https://l-panther.github.io/diabetes/",
-    "github": "https://github.com/l-panther/diabetes.git",
-    "delay": 0.4
-  },
-
-  {
-    "id": 3,
     "title": "Efexacademy",
     "subtitle": "Website Redesign",
     "image": "efexacademy",
@@ -183,68 +123,82 @@
     }
   },
 
+ {
+  "id": 3,
+  "title": "Slade Gardens",
+  "subtitle": "Community Website Redesign",
+  "image": "slade-gardens",
+  "slug": "slade-gardens",
+
+  "description": "An independent redevelopment of the Slade Gardens Adventure Playground website, combining a refreshed visual design with improved accessibility, usability and performance.",
+
+  "statement": "Preserving the identity of a community organisation while creating a more welcoming, accessible and intuitive digital experience.",
+
+  "problem": [
+    "The existing website presented opportunities to improve visual consistency, accessibility, mobile usability and content organisation.",
+    "Essential information about activities, opening times, venue hire and community services needed to be easier to find."
+  ],
+
+  "solution": [
+    "Reorganised content through clear navigation, improved visual hierarchy and prominent calls to action while preserving the organisation's established identity.",
+    "Introduced responsive layouts, reusable components and accessibility improvements to create a consistent experience across devices."
+  ],
+
+  "design": [
+    "The visual design combines Slade Gardens' established green identity with warm neutral backgrounds, orange accents and community photography.",
+    "Consistent typography, spacing, cards and interface elements create a welcoming visual experience while making extensive community information easier to navigate."
+  ],
+
+  "designPoints": [
+    {
+      "title": "Community-led identity",
+      "text": "Familiar colours and activity photography preserve the character of Slade Gardens."
+    },
+    {
+      "title": "Clear content hierarchy",
+      "text": "Structured sections and intuitive navigation simplify access to essential information."
+    },
+    {
+      "title": "Accessible interface",
+      "text": "Improved contrast, visible focus indicators and clearly identifiable actions."
+    }
+  ],
+
+  "designSvg": "slade",
+
+  "development": [
+    "Built with Vue and Nuxt using reusable components, centralised design variables and structured content. Custom CSS and optimised Bootstrap styles support responsive layouts.",
+    "Performance optimisation included WebP images, local fonts, icon font subsetting and lazy loading.",
+    "Accessibility was addressed through semantic HTML, keyboard navigation, focus management, form validation and reduced-motion support.",
+    "Playwright, axe and Lighthouse supported automated testing, alongside manual accessibility checks. Technical SEO includes metadata, structured data and XML sitemap generation."
+  ],
+
+  "technologies": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Vue",
+    "Nuxt",
+    "Bootstrap"
+  ],
+
+  "outcome": [
+    "A modernised community website with clearer navigation, improved accessibility and optimised resource delivery, while retaining the organisation's original character.",
+    "A maintainable, component-based architecture provides a foundation for future expansion, CMS integration and potential adoption by Slade Gardens."
+  ],
+
+  "link": "https://l-panther.github.io/slade-garden/",
+  "github": "https://github.com/l-panther/slade-garden.git",
+  "delay": 0.4,
+
+  "originalSite": {
+    "label": "Slade Gardens",
+    "url": "https://sladeadventure.co.uk/"
+  }
+},
+
   {
     "id": 4,
-    "title": "Emblem Books",
-    "subtitle": "Promotional Website",
-    "image": "emblem-books",
-    "slug": "emblem-books",
-
-    "description": "A responsive promotional website for an independent bookseller specialising in classic fiction, first editions, signed copies, and antiquarian books.",
-
-    "statement": "An editorial-inspired bookselling website that combines traditional literary character with a clean contemporary interface.",
-
-    "problem": [
-      "The website needed to communicate the specialist character of the bookseller while still feeling approachable to visitors browsing collections online.",
-      "A large amount of information about books, collections, services, and the business needed to be organised without making the interface feel dense or dated."
-    ],
-
-    "solution": [
-      "The content was organised into clearly separated editorial sections with prominent featured books, supporting information, and straightforward calls to action.",
-      "A responsive layout allows the same hierarchy to work across desktop and mobile while preserving the character of the brand."
-    ],
-
-    "design": [
-      "The visual direction draws on traditional publishing and printed book design, combining a warm cream background with deep green sections, serif typography, fine rules, and carefully presented book imagery. The restrained visual language gives the site a literary character while keeping the interface clean and contemporary.",
-      "Across the collection, investment, about, and supporting pages, content is organised through reusable editorial blocks, cards, columns, and feature sections. This creates consistency between different types of content while allowing each page to retain its own purpose and hierarchy."
-    ],
-
-    "designPoints": [
-      {
-        "title": "Bold hero imagery",
-        "text": "Uses large, carefully composed book imagery to establish the specialist collection and create an immediate visual focal point."
-      },
-      {
-        "title": "Modular content structure",
-        "text": "Uses reusable cards, columns, and content blocks to organise different types of information across the site."
-      },
-      {
-        "title": "Consistent visual system",
-        "text": "Carries the same typography, spacing, colour palette, and interface styling across each page to create a cohesive experience."
-      }
-    ],
-
-    "designSvg": "emblem",
-
-    "development": [
-      "The website was developed with responsive HTML and CSS layouts designed around reusable content sections.",
-      "JavaScript supports interactive elements while Bootstrap assists with responsive behaviour and consistent layout across devices."
-    ],
-
-    "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap", "Krita"],
-
-    "outcome": [
-      "The finished website provides the bookseller with a distinctive digital presence that reflects the traditional character of its collection while remaining modern and responsive.",
-      "The project demonstrates how typography, colour, and layout can establish a strong identity without relying on excessive interface decoration."
-    ],
-
-    "link": " https://l-panther.github.io/emblem-books/",
-    "github": "https://github.com/l-panther/emblem-books.git",
-    "delay": 0.4
-  },
-
-  {
-    "id": 5,
     "title": "Hair Dressers",
     "subtitle": "Website Redesign",
     "image": "parees-taylor",
@@ -308,72 +262,7 @@
   },
 
   {
-    "id": 6,
-    "title": "Slade Gardens",
-    "subtitle": "Community Website Redesign",
-    "image": "slade-gardens",
-    "slug": "slade-gardens",
-
-    "description": "A responsive community website redesign for Slade Gardens Adventure Playground, bringing together information about activities, opening times, facilities, venue hire, donations, and community services.",
-
-    "statement": "A welcoming and accessible community website designed to make essential information easy for families, visitors, and supporters to find.",
-
-    "problem": [
-      "Slade Gardens serves families, children, volunteers, community partners, and supporters, creating a need to present a wide range of information without making the website difficult to navigate.",
-      "Important information such as opening times, activities, donations, venue hire, and contact details also needed to remain easy to access on mobile devices."
-    ],
-
-    "solution": [
-      "The website was organised around clear navigation and distinct content sections, allowing visitors to quickly identify the information most relevant to them.",
-      "Responsive layouts, prominent calls to action, and reusable components create a consistent experience across the site while allowing community-focused imagery to remain prominent."
-    ],
-
-    "design": [
-      "The visual design uses Slade Gardens' established green identity throughout the navigation, buttons, borders, and supporting interface elements, with orange accents drawing attention to important actions. Large photographs of children and community activities give the site an immediate sense of energy, participation, and community.",
-      
-      "Content is divided into clear sections and supporting interfaces so that opening information, activities, donations, venue hire, and other important content can be identified quickly. Consistent spacing, visual hierarchy, and prominent actions help keep a large amount of community information approachable across the site."
-    ],
-
-    "designPoints": [
-      {
-        "title": "Community-led imagery",
-        "text": "Uses large activity photography to immediately communicate the welcoming, active character of Slade Gardens."
-      },
-      {
-        "title": "Clear content structure",
-        "text": "Uses distinct sections and supporting cards to organise community information into easily identifiable content."
-      },
-      {
-        "title": "Accessible actions",
-        "text": "Uses clearly differentiated buttons and interface elements to make important actions easy to identify."
-      }
-    ],
-
-    "designSvg": "slade",
-
-    "development": [
-      "The site was developed with Vue and Nuxt using reusable components for navigation, content sections, calls to action, maps, forms, and supporting interface elements.",
-      "Responsive CSS and Bootstrap provide layout behaviour across screen sizes, while additional JavaScript supports interactive elements such as navigation, statistics, cookie controls, and other interface components."
-    ],
-
-    "technologies": ["HTML", "CSS", "JavaScript", "Vue", "Nuxt", "Krita"],
-
-    "outcome": [
-      "The completed website gives Slade Gardens a clearer and more accessible digital presence while reflecting the energy and community focus of the organisation.",
-      "Visitors can reach important information more quickly across desktop and mobile, while reusable components make the website easier to maintain and expand."
-    ],
-
-    "link": "https://l-panther.github.io/slade-garden/",
-    "github": "https://github.com/l-panther/slade-garden.git",
-    "delay": 0.4,
-     "originalSite": {
-      "label": "Slade Gardens",
-      "url": "https://sladeadventure.co.uk/"
-    }
-  },
-
-  {
-    "id": 7,
+    "id": 5,
     "title": "Soulful Cellar",
     "subtitle": "Digital Promo Flyer",
     "image": "soulful-cellar",
