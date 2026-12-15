@@ -1,50 +1,66 @@
- const menuBtn = document.getElementById('menuBtn');
-  const mobileClose = document.getElementById('mobileClose');
-  const mobilePanel = document.getElementById('mobilePanel');
-   const backdrop = document.getElementById('backdrop');
+/* =========================================================
+   ACTIVE NAVIGATION
+========================================================= */
 
-  function openMenu(){
-    mobilePanel.classList.add('open');
-    backdrop.classList.add('show');
-  }
-  function closeMenu(){
-    mobilePanel.classList.remove('open');
-    backdrop.classList.remove('show');
-  }
+function initActiveNavigation() {
+  const links = document.querySelectorAll(
+    '.nav-links a[href^="#"], .mobile-links a[href^="#"]'
+  );
 
-  menuBtn.addEventListener('click', openMenu);
-  mobileClose.addEventListener('click', closeMenu);
+  const sections = Array.from(
+    document.querySelectorAll('section[id]')
+  ).filter(section =>
+    Array.from(links).some(
+      link => link.getAttribute('href') === `#${section.id}`
+    )
+  );
 
-  backdrop.addEventListener('click', closeMenu);
+  if (!sections.length || !links.length) return;
 
-  document.querySelectorAll('.mobile-links a, .mobile-cta a').forEach(link=>{
-    link.addEventListener('click', closeMenu);
-  });
+  function updateActiveNavigation() {
+    let current = sections[0].id;
 
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= 140) {
+        current = section.id;
+      }
+    });
 
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      io.unobserve(e.target);
+    // Select the final section when reaching the page bottom
+    const atBottom =
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 5;
+
+    if (atBottom) {
+      current = sections[sections.length - 1].id;
     }
-  });
-},{threshold:0.15, rootMargin:'0px 0px -60px 0px'});
-document.querySelectorAll('.reveal, .bar').forEach(el=>io.observe(el));
 
-const toTop = document.getElementById('toTop');
-window.addEventListener('scroll', ()=>{
-  toTop.classList.toggle('show', window.scrollY > 600);
-});
-toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+    links.forEach(link => {
+      const isActive =
+        link.getAttribute('href') === `#${current}`;
 
-// active nav link on scroll
-const sections = document.querySelectorAll('section[id]');
-const links = document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll', ()=>{
-  let current = sections[0].id;
-  sections.forEach(s=>{
-    if(window.scrollY >= s.offsetTop - 140) current = s.id;
-  });
-  links.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+current));
-});
+      link.classList.toggle('active', isActive);
+
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  window.addEventListener(
+    'scroll',
+    updateActiveNavigation,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'resize',
+    updateActiveNavigation
+  );
+
+  updateActiveNavigation();
+}
+
+initActiveNavigation();
