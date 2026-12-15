@@ -15,6 +15,9 @@
   --border: #dde1ea;
 
   --radius: 16px;
+  --container-width: 85rem;
+  --container-narrow: 47.5rem;
+  --container-padding: 24px;
 
   --shadow:
     0 24px 50px -24px rgba(19, 41, 75, 0.25);
@@ -60,9 +63,9 @@ img {
 }
 
 .wrap {
-  max-width: 1180px;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--container-padding);
 }
 
 
@@ -71,8 +74,8 @@ img {
 ========================================================= */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(30px);
+  opacity: 1;
+  transform: none;
 
   transition:
     opacity 0.7s cubic-bezier(0.16, 0.8, 0.3, 1),
@@ -87,7 +90,23 @@ img {
 }
 
 .reveal.zoom {
+  transform: none;
+}
+
+/* Enable hidden initial states only after the observer is ready. */
+.reveal-ready .reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.reveal-ready .reveal.zoom:not(.in) {
   transform: scale(0.94);
+}
+
+.reveal-ready .reveal:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 .reveal.zoom.in {
@@ -95,7 +114,9 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .reveal-ready .reveal:not(.in),
+  .reveal-ready .reveal.zoom:not(.in) {
     opacity: 1;
     transform: none;
     transition: none;
@@ -108,15 +129,36 @@ img {
 ========================================================= */
 
 header {
-  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+
+  background: var(--bg-hero);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid var(--border-soft);
 }
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: var(--container-width, 85rem);
+
+  margin-inline: auto;
+  padding: 16px 0px 10px;
+}
+
+/* Logo */
 
 .head-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  max-width: 1180px;
+  max-width: var(--container-width);
   margin: 0 auto;
 }
 
@@ -138,6 +180,9 @@ header {
   font-weight: 700;
 }
 
+
+/* Back to projects */
+
 .pill {
   display: inline-flex;
   align-items: center;
@@ -151,7 +196,7 @@ header {
 
   color: var(--navy);
 
-  font-size: 13.5px;
+  font-size: 0.875rem;
   font-weight: 600;
 
   transition:
@@ -172,18 +217,15 @@ header {
    HERO
 ========================================================= */
 
-.case-hero {
-  padding: 20px 24px 40px;
-  background: red;
-}
-
 .case-hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 60px;
 
-  max-width: 1180px;
+  max-width: var(--container-width);
   margin: 0 auto;
 }
 
@@ -224,31 +266,8 @@ header {
   gap: 14px;
 }
 
-/* -------------------------
-   CASE STUDY HERO
--------------------------- */
-
 .case-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse 38% 20% at 78% 42%,
-      rgba(107, 163, 214, 0.22) 0%,
-      rgba(107, 163, 214, 0.08) 48%,
-      transparent 100%
-    ),
-    linear-gradient(
-      135deg,
-      #f1f7fd 0%,
-      #e8f0f9 55%,
-      #edf1f7 100%
-    );
-}
-
-.case-hero {
+  padding: 20px var(--container-padding) 40px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -269,17 +288,7 @@ header {
   background-size: contain, auto;
 }
 
-.case-hero-grid {
-  position: relative;
-  z-index: 1;
-}
 
-.case-hero-grid {
-  position: relative;
-  z-index: 1;
-}
-
-/**/
 .case-hero-content {
   position: relative;
   isolation: isolate;
@@ -326,12 +335,14 @@ header {
   align-items: center;
   gap: 8px;
 
-  padding: 14px 28px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
 
   border: 1px solid transparent;
   border-radius: 999px;
 
-  font-size: 13.5px;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -408,13 +419,14 @@ header {
 ========================================================= */
 
 .stat-sec {
-  padding: 80px 24px;
+  padding: 80px var(--container-padding);
 
   text-align: center;
 }
 
 .stat-sec .wrap {
-  max-width: 760px;
+  padding-inline: 0;
+  max-width: var(--container-narrow);
 }
 
 .stat-sec h2 {
@@ -444,7 +456,7 @@ header {
 ========================================================= */
 
 .visual-design {
-  padding: 100px 24px;
+  padding: 100px var(--container-padding);
 
   background:
     linear-gradient(
@@ -458,11 +470,11 @@ header {
 
 .vd-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 70px;
 
-  max-width: 1180px;
+  max-width: var(--container-width);
   margin: 0 auto;
 }
 
@@ -482,7 +494,7 @@ header {
 .visual-design > .vd-grid > div:first-child > p {
   margin-bottom: 16px;
 
-  color: #aab3c9;
+  color: #d3dceb;
 
   font-size: 15px;
 }
@@ -514,7 +526,7 @@ header {
 }
 
 .principle p {
-  color: #aab3c9;
+  color: #d3dceb;
 
   font-size: 14px;
 }
@@ -542,16 +554,16 @@ header {
 ========================================================= */
 
 .split-sec {
-  padding: 100px 24px;
+  padding: 100px var(--container-padding);
 }
 
 .split-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-
-  max-width: 1080px;
-  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
 }
 
 .split-grid h2 {
@@ -576,11 +588,12 @@ header {
 }
 
 
-/* Fixed invalid gradient border */
+/* Outcome column divider */
 
 .outcome-col {
   padding-left: 34px;
-
+  min-width: 0;
+  width: 100%;
   border-left: 2px solid var(--blue-fill-light);
 }
 
@@ -616,11 +629,71 @@ header {
 /* Outcome buttons */
 
 .outcome-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 
+  width: 100%;
+  max-width: 380px;
   margin-top: 28px;
+}
+
+/* BUTTONS */
+
+.outcome-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 24px;
+
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* PRIMARY */
+
+.outcome-actions .btn-fill {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* OUTLINE */
+
+.outcome-actions .btn-outline {
+  background: transparent;
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+/* THREE BUTTON LAYOUT */
+
+.outcome-actions:has(> :nth-child(3))
+.btn-fill {
+  grid-column: 1 / -1;
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+  .outcome-actions .btn-fill:hover {
+    background: var(--navy-deep);
+  }
+
+  .outcome-actions .btn-outline:hover {
+    background: rgba(44, 84, 120, 0.08);
+  }
 }
 
 
@@ -629,7 +702,7 @@ header {
 ========================================================= */
 
 .next-project {
-  padding: 0 15px 20px;
+  padding: 0 var(--container-padding) 20px;
 }
 
 .next-project .wrap {
@@ -638,7 +711,7 @@ header {
   justify-content: space-between;
   gap: 10px;
 
-  max-width: 1080px;
+  max-width: var(--container-width);
   padding: 0;
 }
 
@@ -696,7 +769,7 @@ header {
 ========================================================= */
 
 footer {
-  padding: 30px 24px;
+  padding: 30px var(--container-padding);
 
   border-top: 1px solid var(--border);
 
@@ -704,7 +777,7 @@ footer {
 }
 
 footer p {
-  max-width: 1180px;
+  max-width: var(--container-width);
   margin: 0 auto;
 
   color: var(--muted);
@@ -713,7 +786,7 @@ footer p {
 }
 
 footer span {
-  color: var(--navy-deep);
+  color: var(--blue);
 }
 
 
@@ -800,21 +873,33 @@ footer span {
      GLOBAL
   -------------------------- */
 
-  .wrap {
-    padding-left: 18px;
-    padding-right: 18px;
+  :root {
+    --container-padding: 18px;
   }
-
 
   /* -------------------------
      HEADER
   -------------------------- */
 
+  header {
+    padding-inline: 18px;
+  }
+
+  header nav {
+    padding-block: 12px;
+  }
+
+  .pill {
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+
   .logo {
     width: 36px;
     height: 36px;
 
-    font-size: 11px;
+    font-size: 0.8125rem;
   }
 
   .pill {
@@ -822,7 +907,7 @@ footer span {
 
     padding: 8px 14px;
 
-    font-size: 11px;
+    font-size: 0.8125rem;
   }
 
 
@@ -841,7 +926,7 @@ footer span {
   .eyebrow {
     margin-bottom: 10px;
 
-    font-size: 11px;
+    font-size: 0.8125rem;
   }
 
   .case-hero h1 {
@@ -855,7 +940,7 @@ footer span {
     max-width: 340px;
     margin: 0 auto 22px;
 
-    font-size: 13px;
+    font-size: 0.9375rem;
     line-height: 1.6;
   }
 
@@ -872,8 +957,9 @@ footer span {
     gap: 5px;
 
     padding: 9px 16px;
+    min-height: 44px;
 
-    font-size: 10px;
+    font-size: 0.8125rem;
     letter-spacing: 0.03em;
   }
 
@@ -910,9 +996,6 @@ footer span {
     padding: 52px 18px;
   }
 
-  .stat-sec .wrap {
-    max-width: 600px;
-  }
 
   .stat-sec h2 {
     margin-bottom: 20px;
@@ -923,7 +1006,7 @@ footer span {
   .stat-sec p {
     margin-bottom: 12px;
 
-    font-size: 13px;
+    font-size: 0.9375rem;
     line-height: 1.65;
   }
 
@@ -949,7 +1032,7 @@ footer span {
   .visual-design > .vd-grid > div:first-child > p {
     margin-bottom: 13px;
 
-    font-size: 13px;
+    font-size: 0.9375rem;
     line-height: 1.65;
   }
 
@@ -1011,7 +1094,7 @@ footer span {
   .split-grid p {
     margin-bottom: 12px;
 
-    font-size: 13px;
+    font-size: 0.9375rem;
     line-height: 1.65;
   }
 
@@ -1028,7 +1111,7 @@ footer span {
     width: 34px;
     height: 34px;
 
-    font-size: 9px;
+    font-size: 0.75rem;
   }
 
   .stack-icons .chip img {
@@ -1059,7 +1142,7 @@ footer span {
   -------------------------- */
 
   .next-project {
-    padding: 0 12px 16px;
+    padding: 0 var(--container-padding) 16px;
   }
 
   .next-project .wrap {
@@ -1071,7 +1154,7 @@ footer span {
   .next-link {
     padding: 8px 12px;
 
-    font-size: 10px;
+    font-size: 0.8125rem;
   }
 
   .next-link span {
@@ -1090,7 +1173,7 @@ footer span {
   .back-row .pill {
     padding: 8px 14px;
 
-    font-size: 10px;
+    font-size: 0.8125rem;
   }
 
 
@@ -1103,10 +1186,18 @@ footer span {
   }
 
   footer p {
-    font-size: 10px;
+    font-size: 0.8125rem;
   }
 }
 
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .outcome-actions {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
 
 /* =========================================================
    VERY SMALL MOBILE
@@ -1120,18 +1211,67 @@ footer span {
   }
 
   .case-hero p {
-    font-size: 12.5px;
+    font-size: 0.9375rem;
   }
 
   .btn {
     padding: 8px 13px;
 
-    font-size: 9px;
+    font-size: 0.8125rem;
   }
 
   .next-link {
     padding: 7px 10px;
 
-    font-size: 9px;
+    font-size: 0.8125rem;
   }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 4px;
+}
+
+.visual-design :focus-visible {
+  outline-color: #fff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.outcome-actions .btn {
+  max-width: 100%;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .pill {
+    transition: none;
+  }
+
+  .pill:hover {
+    transform: none;
+  }
+
 }
