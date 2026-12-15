@@ -1,15 +1,451 @@
-<div class="mobile-panel" id="mobilePanel">
+---
+import { X } from '@lucide/astro';
+
+const links = [
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About Me' },
+  { href: '#projects', label: 'My Projects' },
+  { href: '#development-process', label: 'My Approach' },
+  { href: '#contact', label: 'Contact Me' }
+];
+---
+
+<dialog
+  class="mobile-panel"
+  id="mobilePanel"
+  aria-label="Mobile navigation menu"
+>
+
+  <!-- Panel header -->
+
   <div class="mobile-panel-head">
-    <div class="brand">
-      <div class="logo">LR</div>
-    </div>
-    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+
+    <a
+      href="#home"
+      class="logo"
+      aria-label="Portfolio home"
+    >
+      LR
+    </a>
+
+    <button
+      type="button"
+      class="mobile-close"
+      id="mobileClose"
+      aria-label="Close menu"
+      autofocus
+    >
+      <X
+        size={24}
+        stroke-width={1.5}
+        aria-hidden="true"
+        focusable="false"
+      />
+    </button>
+
   </div>
-  <nav class="mobile-links">
-      <a href="#home" class="active">Home</a>
-      <a href="#about">About Me</a>
-      <a href="#projects">My Projects</a>
-      <a href="#experience">My Experience</a>
-      <a href="#contact">Contact Me</a>
+
+  <!-- Mobile navigation -->
+
+  <nav
+    class="mobile-links"
+    aria-label="Mobile navigation"
+  >
+
+    <ul role="list">
+
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+
+    </ul>
+
   </nav>
-</div>
+
+</dialog>
+
+<style>
+
+/* =========================================================
+   MOBILE PANEL
+========================================================= */
+
+.mobile-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+
+  width: min(85%, 340px);
+  max-width: none;
+
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 24px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  color: var(--text);
+  background: var(--panel);
+
+  border: none;
+  border-left: 1px solid var(--border-soft);
+
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-panel[open] {
+  display: flex;
+  flex-direction: column;
+
+  animation: panel-enter 0.25s ease-out;
+}
+
+.mobile-panel::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  animation: backdrop-enter 0.25s ease-out;
+}
+
+
+/* =========================================================
+   PANEL HEADER
+========================================================= */
+
+.mobile-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  background: #000;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+
+  color: #fff;
+
+  font-family: var(
+    --font-logo,
+    'Bricolage Grotesque',
+    sans-serif
+  );
+
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+
+  box-shadow: 0 0 18px rgba(74, 128, 181, 0.5);
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.mobile-close {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  color: var(--text-bright);
+  background: transparent;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.mobile-close:hover {
+  color: var(--blue-brighter);
+  background: var(--border-soft);
+}
+
+
+/* =========================================================
+   NAVIGATION LINKS
+========================================================= */
+
+.mobile-links {
+  width: 100%;
+}
+
+.mobile-links ul {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.mobile-links a {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 52px;
+
+  padding: 14px 4px;
+
+  color: var(--text-bright);
+
+  border-bottom: 1px solid var(--border-soft);
+
+  font-size: 0.9375rem;
+  font-weight: 500;
+
+  transition: color 0.2s ease;
+}
+
+.mobile-links a:hover,
+.mobile-links a.active,
+.mobile-links a[aria-current="location"] {
+  color: var(--blue-brighter);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes panel-enter {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .mobile-panel {
+    padding: 20px;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mobile-panel[open],
+  .mobile-panel::backdrop {
+    animation: none;
+  }
+
+  .mobile-close,
+  .mobile-links a {
+    transition: none;
+  }
+
+}
+
+</style>
+
+<script>
+
+const panel = document.querySelector<HTMLDialogElement>(
+  '#mobilePanel'
+);
+
+const menuBtn = document.querySelector<HTMLButtonElement>(
+  '#menuBtn'
+);
+
+const closeBtn = document.querySelector<HTMLButtonElement>(
+  '#mobileClose'
+);
+
+if (panel && menuBtn && closeBtn) {
+
+  let previousOverflow = '';
+
+  const desktop = window.matchMedia('(min-width: 901px)');
+
+
+  /* Open menu */
+
+  function openMenu() {
+
+    if (!panel || !menuBtn || panel.open) return;
+
+    previousOverflow = document.body.style.overflow;
+
+    panel.showModal();
+
+    document.body.style.overflow = 'hidden';
+
+    menuBtn.setAttribute('aria-expanded', 'true');
+    menuBtn.setAttribute('aria-label', 'Close menu');
+  }
+
+
+  /* Close menu */
+
+  function closeMenu() {
+
+    if (panel?.open) {
+      panel.close();
+    }
+
+  }
+
+
+  /* Open and close controls */
+
+  menuBtn.addEventListener('click', openMenu);
+
+  closeBtn.addEventListener('click', closeMenu);
+
+
+  /* Restore state after closing */
+
+  panel.addEventListener('close', () => {
+
+    document.body.style.overflow = previousOverflow;
+
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open menu');
+
+  });
+
+
+  /* Close when clicking outside the panel */
+
+  panel.addEventListener('click', (event) => {
+
+    if (event.target !== panel) return;
+
+    const rect = panel.getBoundingClientRect();
+
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (outside) {
+      closeMenu();
+    }
+
+  });
+
+
+  /* Close when selecting a navigation link */
+
+  panel.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
+    .forEach((link) => {
+
+      link.addEventListener('click', (event) => {
+
+        const href = link.getAttribute('href');
+
+        if (!href) return;
+
+        const target = document.getElementById(href.slice(1));
+
+        if (!target) {
+          closeMenu();
+          return;
+        }
+
+        event.preventDefault();
+
+        closeMenu();
+
+        document.body.style.overflow = previousOverflow;
+
+        history.pushState(null, '', href);
+
+        const heading = target.querySelector<HTMLElement>(
+          'h1, h2'
+        ) ?? target;
+
+        heading.setAttribute('tabindex', '-1');
+
+        heading.focus({
+          preventScroll: true
+        });
+
+        target.scrollIntoView({
+          block: 'start'
+        });
+
+      });
+
+    });
+
+
+  /* Close when switching to desktop */
+
+  desktop.addEventListener('change', (event) => {
+
+    if (event.matches && panel.open) {
+
+      closeMenu();
+
+      document.querySelector<HTMLElement>(
+        '.site-header .logo'
+      )?.focus();
+
+    }
+
+  });
+
+}
+
+</script>

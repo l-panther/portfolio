@@ -1,45 +1,104 @@
 ---
 const base = import.meta.env.BASE_URL;
+
+const heroBackground = `url("${base}assets/images/hero/hero.webp")`;
 ---
 
-<section class="hero" id="home">
-  <div class="hero-grid">
+<section
+  class="hero"
+  id="home"
+  aria-labelledby="hero-title"
+  style={`--hero-image: ${heroBackground}`}
+>
+
+  <div class="hero-grid wrap">
+
+    <!-- Hero content -->
+
     <div class="hero-content">
+
       <div class="hero-intro reveal">
-        <span class="hero-hi">Hi, I'm Leroy</span>
-        <span class="hero-role">Designer <i></i> Developer <i></i> Visual Creator</span>
+
+        <span class="hero-hi handwritten">
+          Hi, I'm Leroy
+        </span>
+
+        <span class="hero-role">
+          Designer
+          <i aria-hidden="true"></i>
+          Developer
+          <i aria-hidden="true"></i>
+          Visual Creator
+        </span>
+
       </div>
 
-      <h1 class="reveal" style="--d:.05s">
-        Building Better <span class="glow-blue">Web Experiences</span>
+      <h1
+        id="hero-title"
+        class="reveal"
+        style="--d: .05s"
+      >
+        Building Better
+        <span class="glow-blue">Web Experiences</span>
       </h1>
 
-      <p class="reveal" style="--d:.1s">
-       I design and develop modern, responsive websites and interactive web applications, combining thoughtful design, clean code, and engaging visuals to create seamless digital experiences.
+      <p class="reveal" style="--d: .1s">
+        I design and develop modern, responsive websites and
+        interactive web applications, combining thoughtful design,
+        clean code, and engaging visuals to create seamless
+        digital experiences.
       </p>
-      <div class="hero-actions reveal" style="--d:.15s">
-        <a href="#projects" class="btn btn-fill">My Projects</a>
-        <a href="#about" class="btn btn-outline">About Me</a>
+
+      <div class="hero-actions reveal" style="--d: .15s">
+
+        <a href="#projects" class="btn btn-fill">
+          My Projects
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+          About Me
+        </a>
+
       </div>
+
     </div>
 
+    <!-- Tablet and mobile illustration -->
+
     <div class="hero-mobile-art" aria-hidden="true">
-      <img
-        src={`${base}assets/images/hero/hero-mobile.webp`}
-        alt=""
-        decoding="async"
-      />
+
+      <picture>
+
+        <source
+          media="(max-width: 900px)"
+          srcset={`${base}assets/images/hero/hero-mobile.webp`}
+        />
+
+        <img
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt=""
+          decoding="async"
+          fetchpriority="high"
+        />
+
+      </picture>
+
     </div>
+
   </div>
+
 </section>
 
 <style>
 
 /* =========================================================
-   HERO — DESKTOP
+   HERO
 ========================================================= */
 
 .hero {
+  --hero-bg: #080f1b;
+  --hero-fade: #0a121d;
+
   position: relative;
   isolation: isolate;
 
@@ -47,29 +106,33 @@ const base = import.meta.env.BASE_URL;
   align-items: center;
 
   min-height: 800px;
-  padding: 100px 24px;
+  padding: 100px 0;
 
-  color: #fff;
-  background-color: #080f1b;
+  color: var(--text-bright);
+  background-color: var(--hero-bg);
 
   background-image:
+
     /* Top fade */
+
     linear-gradient(
       to bottom,
-      #080f1b 0%,
+      var(--hero-bg) 0%,
       rgba(8, 15, 27, 0.75) 8%,
       transparent 22%
     ),
 
     /* Bottom fade */
+
     linear-gradient(
       to bottom,
       transparent 65%,
       rgba(8, 15, 27, 0.3) 83%,
-      #0a121d 100%
+      var(--hero-fade) 100%
     ),
 
-    /* Right gradient */
+    /* Right fade */
+
     linear-gradient(
       to left,
       rgba(8, 15, 27, 0.95) 0%,
@@ -79,6 +142,7 @@ const base = import.meta.env.BASE_URL;
     ),
 
     /* Left text gradient */
+
     linear-gradient(
       to right,
       rgba(8, 15, 27, 0.95) 0%,
@@ -87,51 +151,63 @@ const base = import.meta.env.BASE_URL;
       transparent 70%
     ),
 
-    url("/assets/images/hero/hero.webp");
+    var(--hero-image);
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+
+/* =========================================================
+   HERO LAYOUT
+========================================================= */
+
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 50px;
 
   width: 100%;
-  max-width: 1180px;
-  margin-inline: auto;
 }
 
 .hero-content {
   min-width: 0;
 }
 
+
+/* =========================================================
+   HERO INTRODUCTION
+========================================================= */
+
 .hero-intro {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 7px;
+
   margin-bottom: 18px;
 }
 
 .hero-hi {
   margin-bottom: 10px;
+
   color: var(--text-bright);
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 20px;
+
+  font-size: 2.2rem;
   font-weight: 600;
 }
 
 .hero-role {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 9px;
 
   color: var(--blue-brighter);
-  font-size: 0.95em;
+
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -139,29 +215,51 @@ const base = import.meta.env.BASE_URL;
 
 .hero-role i {
   display: block;
+
+  flex: 0 0 4px;
+
   width: 4px;
   height: 4px;
-  background: #2f6798;
+
+  background: var(--blue-brighter);
   border-radius: 50%;
+
   box-shadow: 0 0 7px rgba(47, 103, 152, 0.65);
 }
 
+
+/* =========================================================
+   HERO TYPOGRAPHY
+========================================================= */
+
 .hero h1 {
-  margin-bottom: 26px;
+  margin: 0 0 26px;
+
   color: var(--text-bright);
-  font-size: clamp(32px, 4vw, 52px);
+
+  font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.15;
   text-transform: uppercase;
+
+  overflow-wrap: break-word;
 }
 
 .hero p {
-  max-width: 480px;
-  margin-bottom: 34px;
-  color: var(--muted);
-  font-size: 16px;
+  max-width: 30rem;
+  margin: 0 0 34px;
+
+  color: var(--text);
+
+  font-size: 1rem;
+  line-height: 1.7;
 }
+
+
+/* =========================================================
+   HERO ACTIONS
+========================================================= */
 
 .hero-actions {
   display: flex;
@@ -169,39 +267,49 @@ const base = import.meta.env.BASE_URL;
   gap: 16px;
 }
 
-/* Desktop illustration is already in the hero background */
+
+/* =========================================================
+   MOBILE ARTWORK
+========================================================= */
+
 .hero-mobile-art {
   display: none;
 }
 
+
 /* =========================================================
-   TABLET — 900px AND BELOW
+   TABLET
 ========================================================= */
 
 @media (max-width: 900px) {
 
   .hero {
     display: block;
+
     min-height: 0;
     padding: 75px 0 0;
 
-    /* Completely remove desktop background */
-    background: #080f1b;
+    background: var(--hero-bg);
   }
 
   .hero-grid {
-    display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
 
     width: 100%;
     max-width: none;
+
     margin: 0;
+    padding-inline: 0;
   }
 
   .hero-content {
-    width: min(600px, calc(100% - 40px));
+    width: 100%;
+    max-width: 40rem;
+
     margin-inline: auto;
+    padding-inline: var(--container-padding, 24px);
+
     text-align: center;
   }
 
@@ -211,7 +319,6 @@ const base = import.meta.env.BASE_URL;
 
   .hero-role {
     justify-content: center;
-    flex-wrap: wrap;
   }
 
   .hero p {
@@ -222,66 +329,83 @@ const base = import.meta.env.BASE_URL;
     justify-content: center;
   }
 
-  /* Separate artwork below the text */
+
+  /* Tablet and mobile artwork */
+
   .hero-mobile-art {
-    display: block;
     position: relative;
+
+    display: block;
+
     width: 100%;
     margin-top: 10px;
+
     overflow: hidden;
   }
 
+  .hero-mobile-art picture,
   .hero-mobile-art img {
     display: block;
+
     width: 100%;
     height: auto;
   }
 
   .hero-mobile-art::after {
     content: "";
+
     position: absolute;
     inset: 0;
+
     pointer-events: none;
 
-    background:     /* Bottom fade */
-    linear-gradient(
-      to bottom,
-      transparent 65%,
-      rgba(8, 15, 27, 0.5) 83%,
-      #0a121d 100%
-    ),
+    background:
 
-    /* Left text gradient */
-    linear-gradient(
-      to left,
-      rgba(8, 15, 27, 0.95) 0%,
-      rgba(8, 15, 27, 0.8) 5%,
-      rgba(8, 15, 27, 0.35) 10%,
-      transparent 70%
-    ),
-    /* Left text gradient */
-    linear-gradient(
-      to right,
-      rgba(8, 15, 27, 0.95) 0%,
-      rgba(8, 15, 27, 0.8) 5%,
-      rgba(8, 15, 27, 0.35) 10%,
-      transparent 70%
-    ),
+      /* Bottom fade */
+
+      linear-gradient(
+        to bottom,
+        transparent 65%,
+        rgba(8, 15, 27, 0.5) 83%,
+        var(--hero-fade) 100%
+      ),
+
+      /* Right fade */
+
+      linear-gradient(
+        to left,
+        rgba(8, 15, 27, 0.95) 0%,
+        rgba(8, 15, 27, 0.8) 5%,
+        rgba(8, 15, 27, 0.35) 10%,
+        transparent 70%
+      ),
+
+      /* Left fade */
+
+      linear-gradient(
+        to right,
+        rgba(8, 15, 27, 0.95) 0%,
+        rgba(8, 15, 27, 0.8) 5%,
+        rgba(8, 15, 27, 0.35) 10%,
+        transparent 70%
+      );
   }
+
 }
 
+
 /* =========================================================
-   MOBILE — 600px AND BELOW
+   MOBILE
 ========================================================= */
 
 @media (max-width: 600px) {
 
   .hero {
-    padding: 55px 0 0;
+    padding-top: 55px;
   }
 
   .hero-content {
-    width: calc(100% - 36px);
+    padding-inline: var(--container-padding, 18px);
   }
 
   .hero-intro {
@@ -291,35 +415,41 @@ const base = import.meta.env.BASE_URL;
 
   .hero-hi {
     margin-bottom: 8px;
-    font-size: 16px;
+    font-size: 1.8rem;
   }
 
   .hero-role {
     gap: 6px;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
   }
 
   .hero-role i {
+    flex-basis: 3px;
+
     width: 3px;
     height: 3px;
   }
 
   .hero h1 {
     margin-bottom: 18px;
-    font-size: clamp(28px, 7.5vw, 34px);
-    line-height: 1.1;
+
+    font-size: clamp(1.75rem, 7.5vw, 2.125rem);
+    line-height: 1.15;
   }
 
   .hero p {
     margin-bottom: 24px;
-    font-size: 14px;
+
+    font-size: 0.9375rem;
     line-height: 1.65;
   }
 
   .hero-actions {
     gap: 10px;
   }
+
 }
 
 </style>

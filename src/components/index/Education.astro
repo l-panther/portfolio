@@ -1,0 +1,278 @@
+---
+import {
+  GraduationCap,
+  BookOpen
+} from '@lucide/astro';
+---
+
+<div
+  class="education"
+  role="region"
+  aria-labelledby="education-heading"
+>
+
+  <h3
+    id="education-heading"
+    class="education-heading reveal"
+  >
+    Education &amp; Learning
+  </h3>
+
+  <div class="education-grid">
+
+    <!-- Academic education -->
+
+    <article class="education-card reveal">
+
+      <div class="education-icon" aria-hidden="true">
+        <GraduationCap
+          size={26}
+          stroke-width={1.5}
+          focusable="false"
+        />
+      </div>
+
+      <div class="education-content">
+
+        <span class="education-date">
+          2016 – 2019
+        </span>
+
+        <h4>CertHE in Information Technology</h4>
+
+        <p class="education-institution">
+          Birkbeck, University of London
+        </p>
+
+        <p>
+          Academic studies in web development, programming,
+          database technology and mobile application development.
+        </p>
+
+      </div>
+
+    </article>
+
+    <!-- Professional development -->
+
+    <article
+      class="education-card reveal"
+      style="--d: .08s"
+    >
+
+      <div class="education-icon" aria-hidden="true">
+        <BookOpen
+          size={26}
+          stroke-width={1.5}
+          focusable="false"
+        />
+      </div>
+
+      <div class="education-content">
+
+        <span class="education-date">
+          Ongoing
+        </span>
+
+        <h4>Continuous Professional Development</h4>
+
+        <p class="education-institution">
+          Independent learning and development
+        </p>
+
+        <p>
+          Expanding my knowledge of modern web technologies,
+          mobile development, accessibility and digital design
+          through practical projects.
+        </p>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</div>
+
+<style>
+
+/* =========================================================
+   EDUCATION
+========================================================= */
+
+.education {
+  width: 100%;
+  min-width: 0;
+
+  padding-top: 28px;
+
+  border-top: 1px solid rgba(107, 163, 214, 0.15);
+}
+
+.education-heading {
+  margin: 0 0 24px;
+}
+
+
+/* =========================================================
+   EDUCATION GRID
+========================================================= */
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+
+/* =========================================================
+   EDUCATION CARDS
+========================================================= */
+
+.education-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 22px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(74, 128, 181, 0.08),
+    rgba(74, 128, 181, 0.02)
+  );
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+
+/* =========================================================
+   EDUCATION ICONS
+========================================================= */
+
+.education-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--blue-brighter);
+  background: rgba(107, 163, 214, 0.08);
+
+  border-radius: 8px;
+}
+
+
+/* =========================================================
+   EDUCATION CONTENT
+========================================================= */
+
+.education-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.education-date {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--blue-brighter);
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.education-content h4 {
+  margin: 0 0 6px;
+
+  color: var(--text-bright);
+
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.education-content p {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.education-content .education-institution {
+  margin-bottom: 10px;
+
+  color: var(--text-bright);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .education-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .education {
+    padding-top: 24px;
+  }
+
+  .education-heading {
+    margin-bottom: 20px;
+  }
+
+  .education-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .education-icon {
+    flex-basis: 38px;
+
+    width: 38px;
+    height: 38px;
+  }
+
+  .education-content h4 {
+    font-size: 0.9375rem;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .education-card {
+    flex-direction: column;
+  }
+
+}
+
+</style>

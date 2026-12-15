@@ -1,4 +1,3 @@
-
 ---
 interface Props {
   src: string;
@@ -9,51 +8,91 @@ const { src, alt } = Astro.props;
 ---
 
 <div class="website-thumbnail">
+
   <div class="thumbnail-browser">
+
+    <!-- Browser toolbar -->
+
     <div class="thumbnail-toolbar" aria-hidden="true">
+
       <span class="dot red"></span>
       <span class="dot yellow"></span>
       <span class="dot green"></span>
+
     </div>
 
+    <!-- Website screenshot -->
+
     <div class="thumbnail-screen">
-      <img src={src} alt={alt} loading="lazy" />
+
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+
     </div>
+
   </div>
+
 </div>
 
 <style>
+
+/* =========================================================
+   WEBSITE THUMBNAIL
+========================================================= */
+
 .website-thumbnail {
+  --toolbar-height: 23px;
+  --dot-size: 7px;
+
   width: 100%;
+  min-width: 0;
   aspect-ratio: 4 / 3;
+
   padding: 0;
   overflow: hidden;
 }
 
+
+/* =========================================================
+   BROWSER FRAME
+========================================================= */
+
 .thumbnail-browser {
+  display: flex;
+  flex-direction: column;
+
   width: 100%;
   height: 100%;
+  min-width: 0;
+
   overflow: hidden;
 
   background: #121314;
   border: 1px solid #1f242a;
   border-radius: 8px 8px 0 0;
-  box-shadow: none;
-
-  display: flex;
-  flex-direction: column;
 }
 
-.thumbnail-toolbar {
-  height: 23px;
-  flex-shrink: 0;
 
+/* =========================================================
+   BROWSER TOOLBAR
+========================================================= */
+
+.thumbnail-toolbar {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 0 10px;
 
-    /* Dark metallic frame */
+  flex-shrink: 0;
+
+  height: var(--toolbar-height);
+  padding-inline: 10px;
+
+  /* Dark metallic frame */
+
   background: linear-gradient(
     135deg,
     #777a7d 0%,
@@ -64,7 +103,6 @@ const { src, alt } = Astro.props;
     #737679 100%
   );
 
-
   border-bottom: 1px solid #25282b;
 
   box-shadow:
@@ -72,39 +110,90 @@ const { src, alt } = Astro.props;
     inset 0 -1px rgba(0, 0, 0, 0.15);
 }
 
+
+/* =========================================================
+   BROWSER CONTROLS
+========================================================= */
+
+.dot {
+  flex: 0 0 var(--dot-size);
+
+  width: var(--dot-size);
+  height: var(--dot-size);
+
+  border: 1px solid #404244;
+  border-radius: 50%;
+}
+
+.red {
+  background: #a84846;
+}
+
+.yellow {
+  background: #f0bd57;
+}
+
+.green {
+  background: #4b8968;
+}
+
+
+/* =========================================================
+   BROWSER SCREEN
+========================================================= */
+
 .thumbnail-screen {
   flex: 1;
+
+  min-width: 0;
   min-height: 0;
+
   overflow: hidden;
 }
 
+.thumbnail-screen img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top center;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .website-thumbnail {
+    --toolbar-height: 20px;
+    --dot-size: 6px;
+
+    padding: 10px;
+  }
+
+  .thumbnail-toolbar {
+    padding-inline: 8px;
+  }
+
+}
+
+
+/* =========================================================
+   HIGH CONTRAST
+========================================================= */
+
+@media (forced-colors: active) {
+
+  .thumbnail-browser,
+  .thumbnail-toolbar,
   .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    border: 1px solid #404244;
+    border-color: CanvasText;
   }
 
-  .red { background: #a84846; }
-  .yellow { background: #f0bd57; }
-  .green { background: #4b8968; }
+}
 
-
-  .thumbnail-screen img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  @media (max-width: 600px) {
-    .website-thumbnail {
-      padding: 10px;
-    }
-
-    .thumbnail-toolbar {
-      height: 20px;
-    }
-  }
 </style>

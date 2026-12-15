@@ -2,21 +2,28 @@
 import websites from '../../data/websites.json';
 import mobile from '../../data/mobile.json';
 
+import { ArrowUpRight, FileText, Monitor, Smartphone, Grid2X2, ChevronDown } from '@lucide/astro';
+
 const base = import.meta.env.BASE_URL;
 const asset = (path: string) => `${base}${path.replace(/^\/+/, '')}`;
 const websiteProjects = Array.isArray(websites) ? websites : [];
 const mobileProjects = Array.isArray(mobile) ? mobile : [];
-const INITIAL_COUNT = 4;
+const INITIAL_COUNT = 3;
+const originalUrl = (value: unknown): string => {
+  const url = typeof value === 'string' ? value :
+    value && typeof value === 'object' && 'url' in value ? value.url : '';
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim()) ? url.trim() : '';
+};
 ---
 
-<section class="projects" id="projects">
+<section class="projects" id="projects" aria-labelledby="projects-heading">
   <div class="wrap">
 
     <!-- SECTION HEADING -->
     <div class="sec-head">
       <span class="eyebrow">Selected Work</span>
 
-      <h2 class="reveal">
+      <h2 id="projects-heading" class="reveal">
         Featured <span class="glow-blue">Projects</span>
       </h2>
 
@@ -25,9 +32,7 @@ const INITIAL_COUNT = 4;
         interactive mobile projects, showcasing creative
         design, functionality and practical development.
 
-        Each completed project includes a
-        <strong>detailed case study</strong>
-        covering the development process and final outcome.
+        Each completed project includes a <strong>detailed case study</strong> covering the development process and final outcome.
       </p>
     </div>
 
@@ -47,10 +52,7 @@ const INITIAL_COUNT = 4;
       >
         Websites
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="14" rx="2"/>
-          <path d="M8 22h8M12 18v4"/>
-        </svg>
+        <Monitor size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
       </button>
 
       <button
@@ -62,10 +64,7 @@ const INITIAL_COUNT = 4;
       >
         Mobile
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="6" y="2" width="12" height="20" rx="2"/>
-          <path d="M11 18h2"/>
-        </svg>
+        <Smartphone size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
       </button>
     </div>
 
@@ -85,6 +84,7 @@ const INITIAL_COUNT = 4;
                   'project-card',
                   { 'extra-project': index >= INITIAL_COUNT }
                 ]}
+                id={`project-websites-${index}`}
                 hidden={index >= INITIAL_COUNT}
               >
 
@@ -99,7 +99,7 @@ const INITIAL_COUNT = 4;
                       </div>
                       <div class="browser-screen">
                         <img
-                          src={asset(`assets/images/website/${item.image}.webp`)}
+                          src={asset(`assets/images/website/screenshots/${item.image}.webp`)}
                           alt={`${item.title} desktop website screenshot`}
                           loading="lazy"
                           decoding="async"
@@ -110,7 +110,7 @@ const INITIAL_COUNT = 4;
                       <div class="phone-screen">
                         <div class="phone-notch" aria-hidden="true"></div>
                         <img
-                          src={asset(`assets/images/website/${item.image}-mobile.webp`)}
+                          src={asset(`assets/images/website/screenshots/${item.image}-mobile.webp`)}
                           alt={`${item.title} mobile website screenshot`}
                           loading="lazy"
                           decoding="async"
@@ -132,47 +132,53 @@ const INITIAL_COUNT = 4;
                   <p class="project-description">
                     {item.description}
                   </p>
+<div class="project-actions">
 
-                  <div class="project-actions">
+  <!-- LIVE WEBSITE / REDESIGN -->
+  {item.link && item.link !== '#' && (
+    <a
+      href={item.link}
+      class="project-btn project-btn-primary"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {originalUrl(item.originalSite)
+        ? 'View Redesign'
+        : 'View Site'}
+      <span class="sr-only"> — {item.title} (opens in a new tab)</span>
 
-                    <!-- LIVE WEBSITE -->
-                    {item.link && item.link !== '#' && (
-                      <a
-                        href={item.link}
-                        class="project-btn project-btn-primary"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        View Site
+      <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
+    </a>
+  )}
 
-                        <svg
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path d="M7 17 17 7"/>
-                          <path d="M8 7h9v9"/>
-                        </svg>
-                      </a>
-                    )}
+  <!-- ORIGINAL WEBSITE -->
+  {originalUrl(item.originalSite) && (
+    <a
+      href={originalUrl(item.originalSite)}
+      class="project-btn project-btn-outline"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Original Site
+      <span class="sr-only"> — {item.title} (opens in a new tab)</span>
 
-                    <!-- CASE STUDY -->
-                                      
-                    <a
-                      href={`${base}website/${item.slug}`}
-                      class="project-btn project-btn-outline"
-                      data-direction="enter"
-                    >
-                      View Case Study
+      <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
+    </a>
+  )}
 
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <path d="M14 2v6h6"/>
-                        <path d="M8 13h8M8 17h8"/>
-                      </svg>
-                    </a>
+  <!-- CASE STUDY -->
+  <a
+    href={`${base}website/${item.slug}`}
+    class="project-btn project-btn-outline"
+    data-direction="enter"
+  >
+    View Case Study
+    <span class="sr-only"> — {item.title}</span>
 
+    <FileText size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
+  </a>
 
-                  </div>
+</div>
                 </div>
 
               </article>
@@ -187,26 +193,15 @@ const INITIAL_COUNT = 4;
                 type="button"
                 class="view-more-btn"
                 aria-expanded="false"
-                aria-controls="projects-websites"
+                aria-controls={websiteProjects.slice(INITIAL_COUNT).map((_, index) => `project-websites-${index + INITIAL_COUNT}`).join(" ")}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1"/>
-                  <rect x="14" y="3" width="7" height="7" rx="1"/>
-                  <rect x="3" y="14" width="7" height="7" rx="1"/>
-                  <rect x="14" y="14" width="7" height="7" rx="1"/>
-                </svg>
+                <Grid2X2 size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
 
                 <span class="view-more-label">
                   View More Projects ({websiteProjects.length - INITIAL_COUNT})
                 </span>
 
-                <svg
-                  class="more-chevron"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
+                <ChevronDown size={17} stroke-width={1.8} aria-hidden="true" focusable="false" class="more-chevron" />
               </button>
             </div>
           )}
@@ -214,10 +209,7 @@ const INITIAL_COUNT = 4;
       ) : (
         <div class="projects-empty">
           <div class="empty-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="14" rx="2"/>
-              <path d="M8 22h8M12 18v4"/>
-            </svg>
+            <Monitor size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
           </div>
 
           <h3>Website Projects Coming Soon</h3>
@@ -247,6 +239,7 @@ const INITIAL_COUNT = 4;
                   'mobile-card',
                   { 'extra-project': index >= INITIAL_COUNT }
                 ]}
+                id={`project-mobile-${index}`}
                 hidden={index >= INITIAL_COUNT}
               >
 
@@ -259,7 +252,7 @@ const INITIAL_COUNT = 4;
                           <span class="mobile-device-notch" aria-hidden="true"></span>
                           <img
                             src={asset(`assets/images/mobile/raw-mobile/${item.image}.webp`)}
-                            alt={`${item.title} mobile screenshot — ${side} view`}
+                            alt={side === "left" ? `${item.title} mobile screenshot` : ""}
                             loading="lazy"
                             decoding="async"
                           />
@@ -292,11 +285,9 @@ const INITIAL_COUNT = 4;
                         rel="noopener noreferrer"
                       >
                         View Project
+                        <span class="sr-only"> — {item.title} (opens in a new tab)</span>
 
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M7 17 17 7"/>
-                          <path d="M8 7h9v9"/>
-                        </svg>
+                        <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
                       </a>
                     )}
                                       
@@ -306,12 +297,9 @@ const INITIAL_COUNT = 4;
                       data-direction="enter"
                     >
                       View Case Study
+                      <span class="sr-only"> — {item.title}</span>
 
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <path d="M14 2v6h6"/>
-                        <path d="M8 13h8M8 17h8"/>
-                      </svg>
+                      <FileText size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
                     </a>
 
                   </div>
@@ -328,26 +316,15 @@ const INITIAL_COUNT = 4;
                 type="button"
                 class="view-more-btn"
                 aria-expanded="false"
-                aria-controls="projects-mobile"
+                aria-controls={mobileProjects.slice(INITIAL_COUNT).map((_, index) => `project-mobile-${index + INITIAL_COUNT}`).join(" ")}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1"/>
-                  <rect x="14" y="3" width="7" height="7" rx="1"/>
-                  <rect x="3" y="14" width="7" height="7" rx="1"/>
-                  <rect x="14" y="14" width="7" height="7" rx="1"/>
-                </svg>
+                <Grid2X2 size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
 
                 <span class="view-more-label">
                   View More Projects ({mobileProjects.length - INITIAL_COUNT})
                 </span>
 
-                <svg
-                  class="more-chevron"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
+                <ChevronDown size={17} stroke-width={1.8} aria-hidden="true" focusable="false" class="more-chevron" />
               </button>
             </div>
           )}
@@ -356,10 +333,7 @@ const INITIAL_COUNT = 4;
        <div class="projects-empty">
 
   <div class="empty-icon">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="6" y="2" width="12" height="20" rx="2"/>
-      <path d="M11 18h2"/>
-    </svg>
+    <Smartphone size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
   </div>
 
   <span class="empty-label">Coming Soon</span>
@@ -386,7 +360,7 @@ const INITIAL_COUNT = 4;
 ========================================== */
 
 .projects {
-  background: linear-gradient(
+    background: linear-gradient(
     var(--bg),
     var(--bg-hero),
     var(--bg-hero),
@@ -398,7 +372,7 @@ const INITIAL_COUNT = 4;
    SVG ICONS
 ========================================== */
 
-.projects svg {
+.projects :global(svg) {
   display: block;
   width: 17px;
   height: 17px;
@@ -432,13 +406,14 @@ const INITIAL_COUNT = 4;
   gap: 10px;
 
   min-width: 155px;
+  min-height: 44px;
   padding: 12px 24px;
 
   background: rgba(107, 163, 214, 0.06);
   border: 1px solid var(--border-soft);
-  border-radius: 5px;
+  border-radius: 8px;
 
-  color: #aebdd0;
+  color: var(--text);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -451,30 +426,30 @@ const INITIAL_COUNT = 4;
     color 0.25s ease;
 }
 
-.project-filter svg {
-  color: #6ba3d6;
+.project-filter :global(svg) {
+  color: var(--blue-brighter);
 }
 
 .project-filter:hover {
   background: rgba(107, 163, 214, 0.12);
-  border-color: #6ba3d6;
+  border-color: var(--blue-brighter);
   color: var(--text-bright);
 }
 
 .project-filter.active {
-  background: #6ba3d6;
-  border-color: #6ba3d6;
-  color: #08121f;
+  background: var(--blue-brighter);
+  border-color: var(--blue-brighter);
+  color: var(--bg-hero);
 }
 
-.project-filter.active svg {
+.project-filter.active :global(svg) {
   color: inherit;
 }
 
 .project-filter:focus-visible,
 .project-btn:focus-visible,
 .view-more-btn:focus-visible {
-  outline: 2px solid #6ba3d6;
+  outline: 2px solid var(--blue-brighter);
   outline-offset: 4px;
 }
 
@@ -504,7 +479,7 @@ const INITIAL_COUNT = 4;
   align-items: center;
   gap: clamp(32px, 5vw, 64px);
 
-  padding: clamp(18px, 4vw, 18px);
+  padding: 18px;
 
   overflow: visible;
   border-bottom: 1px solid var(--border-soft);
@@ -515,7 +490,7 @@ const INITIAL_COUNT = 4;
   display: none !important;
 }
 
-.project-card:hover { border: 1px solid #6ba3d6=}
+.project-card:hover { border-bottom-color: var(--blue-brighter); }
 /* ==========================================
    ALTERNATING LAYOUT
 ========================================== */
@@ -523,8 +498,8 @@ const INITIAL_COUNT = 4;
 /* Even rows: content left, screenshot right */
 .project-card:nth-child(even) {
   grid-template-columns:
-    minmax(0, 55fr)
-    minmax(0, 45fr);
+    minmax(0, 1fr)
+    minmax(0, 1fr);
 }
 
 .project-card:nth-child(even) .project-visual {
@@ -573,24 +548,18 @@ const INITIAL_COUNT = 4;
   border: 1px solid rgba(151, 181, 210, .55);
   border-radius: 5px;
   background: #18283a;
-  box-shadow: 0 18px 35px rgba(0, 0, 0, .38),
-              0 0 20px rgba(107, 163, 214, .10);
+  box-shadow: 0 0 5px rgba(107, 163, 214, 0.18),
+    0 0 10px rgba(107, 163, 214, 0.12),
+    0 0 25px rgba(107, 163, 214, 0.06);
   transform: rotateY(var(--browser-angle));
   transform-origin: center;
   transition: transform .6s cubic-bezier(.22, 1, .36, 1);
-}
-
-
-.mockup-browser {
-  box-shadow:
-    0 0 5px rgba(107, 163, 214, 0.18),
-    0 0 10px rgba(107, 163, 214, 0.12),
-    0 0 25px rgba(107, 163, 214, 0.06);
-
-  filter:
-    drop-shadow(0 0 4px rgba(107, 163, 214, 0.20))
+  filter: drop-shadow(0 0 4px rgba(107, 163, 214, 0.20))
     drop-shadow(0 0 28px rgba(107, 163, 214, 0.10));
 }
+
+
+
 .browser-toolbar {
   height: 27px;
   display: flex;
@@ -636,7 +605,7 @@ const INITIAL_COUNT = 4;
   border-radius: 15px;
   background: #101a28;
   box-shadow: 0 7px 20px rgba(0, 0, 0, .5),
-              -10 0 14px rgba(25, 28, 31, 0.51);
+              -10px 0 14px rgba(25, 28, 31, 0.51);
   transform: rotateY(var(--browser-angle));
   transform-origin: center;
   transition: transform .6s cubic-bezier(.22, 1, .36, 1);
@@ -644,7 +613,7 @@ const INITIAL_COUNT = 4;
 
 .project-card:nth-child(even) .mockup-phone {
   box-shadow: 0 18px 35px rgba(0, 0, 0, .38),
-              10 0 14px rgba(25, 28, 31, 0.566);
+              10px 0 14px rgba(25, 28, 31, 0.566);
 }
 
 /* Rotate both devices forward together on hover. */
@@ -696,7 +665,7 @@ const INITIAL_COUNT = 4;
   display: inline-block;
   margin-bottom: 15px;
 
-  color: #6ba3d6;
+  color: var(--blue-brighter);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -718,7 +687,7 @@ const INITIAL_COUNT = 4;
   max-width: 48ch;
   margin: 0;
 
-  color: var(--text-muted, #a5afc0);
+  color: var(--text);
   font-size: 15px;
   line-height: 1.8;
 }
@@ -727,14 +696,19 @@ const INITIAL_COUNT = 4;
    CTA BUTTONS
 ========================================== */
 
+/* PROJECT ACTIONS */
+
 .project-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 
-  margin-top: 28px;
+  width: 100%;
+  max-width: 380px;
+  margin-top: 26px;
 }
+
+/* BUTTONS */
 
 .project-btn {
   display: inline-flex;
@@ -742,43 +716,80 @@ const INITIAL_COUNT = 4;
   justify-content: center;
   gap: 10px;
 
+  width: 100%;
   min-height: 44px;
   padding: 12px 18px;
 
   border: 1px solid transparent;
-  border-radius: 5px;
+  border-radius: 8px;
 
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.4;
+
   text-decoration: none;
-  white-space: nowrap;
+  text-align: center;
 
   transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
-.project-btn svg {
-  width: 16px;
-  height: 16px;
+/* PRIMARY */
 
-  transition: transform 0.25s ease;
+.project-btn-primary {
+  background: var(--blue-brighter);
+  border-color: var(--blue-brighter);
+  color: var(--bg-light);
 }
 
+/* OUTLINE */
+
+.project-btn-outline {
+  background: transparent;
+  border-color: rgba(107, 163, 214, 0.5);
+  color: #b8d4ee;
+}
+
+/* THREE BUTTON LAYOUT */
+
+.project-actions:has(> :nth-child(3))
+.project-btn-primary {
+  grid-column: 1 / -1;
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+  .project-btn-primary:hover {
+    background: #8ab9e3;
+  }
+
+  .project-btn-outline:hover {
+    background: rgba(107, 163, 214, 0.1);
+    border-color: var(--blue-brighter);
+  }
+}
+
+/* Three buttons: primary button spans both columns */
+
+.project-actions:has(> :nth-child(3))
+.project-btn-primary {
+  grid-column: 1 / -1;
+}
 /* View Site */
 
 .project-btn-primary {
-  background: #6ba3d6;
-  border-color: #6ba3d6;
-  color: #08121f;
+  background: var(--blue-brighter);
+  border-color: var(--blue-brighter);
+  color: var(--bg-hero);
 }
 
 .project-btn-primary:hover {
   background: #89b9e2;
   border-color: #89b9e2;
-  color: #08121f;
+  color: var(--bg-hero);
 }
 
 /* View Case Study */
@@ -791,11 +802,11 @@ const INITIAL_COUNT = 4;
 
 .project-btn-outline:hover {
   background: rgba(107, 163, 214, 0.1);
-  border-color: #6ba3d6;
+  border-color: var(--blue-brighter);
   color: var(--text-bright);
 }
 
-.project-btn:hover svg {
+.project-btn:hover :global(svg) {
   transform: translate(2px, -2px);
 }
 
@@ -892,13 +903,14 @@ const INITIAL_COUNT = 4;
   justify-content: center;
   gap: 12px;
 
+  min-height: 44px;
   padding: 14px 24px;
 
   background: rgba(107, 163, 214, 0.06);
   border: 1px solid rgba(107, 163, 214, 0.45);
   border-radius: 5px;
 
-  color: #6ba3d6;
+  color: var(--blue-brighter);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -913,15 +925,15 @@ const INITIAL_COUNT = 4;
 
 .view-more-btn:hover {
   background: rgba(107, 163, 214, 0.13);
-  border-color: #6ba3d6;
+  border-color: var(--blue-brighter);
   color: var(--text-bright);
 }
 
-.view-more-btn .more-chevron {
+.view-more-btn :global(.more-chevron) {
   transition: transform 0.25s ease;
 }
 
-.view-more-btn[aria-expanded="true"] .more-chevron {
+.view-more-btn[aria-expanded="true"] :global(.more-chevron) {
   transform: rotate(180deg);
 }
 
@@ -930,46 +942,54 @@ const INITIAL_COUNT = 4;
 ========================================== */
 
 .projects-empty {
-  max-width: 540px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 58px 32px;
-
-  border: 1px solid var(--border-soft);
+  padding: 52px 40px;
+  border: 1px solid rgba(107, 163, 214, 0.12);
   border-radius: 5px;
-
-  background: rgba(107, 163, 214, 0.04);
+  background: linear-gradient(
+    180deg,
+    #0e1826 0%,
+    #0a111c 100%
+  );
   text-align: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .empty-icon {
   display: grid;
   place-items: center;
-
-  width: 65px;
-  height: 65px;
+  width: 58px;
+  height: 58px;
   margin: 0 auto 22px;
-
   border-radius: 50%;
-  background: rgba(107, 163, 214, 0.1);
-  color: #6ba3d6;
+  background: rgba(107, 163, 214, 0.10);
+  color: var(--blue-brighter);
 }
 
-.empty-icon svg {
-  width: 27px;
-  height: 27px;
+.empty-icon :global(svg) {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--blue-brighter);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .projects-empty h3 {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--text-bright);
-  font-size: 23px;
+  font-size: clamp(22px, 3vw, 26px);
   font-weight: 700;
 }
 
 .projects-empty p {
-  max-width: 400px;
+  max-width: 650px;
   margin: 0 auto;
-  color: #aebdd0;
+  color: var(--text);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -978,26 +998,7 @@ const INITIAL_COUNT = 4;
 
 
 
-.projects-empty {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
 
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 52px 40px;
-
-  text-align: center;
-
-  background: linear-gradient(
-    180deg,
-    #0e1826 0%,
-    #0a111c 100%
-  );
-
-  border: 1px solid rgba(107, 163, 214, 0.12);
-  border-radius: 5px;
-}
 
 .projects-empty::before {
   content: "";
@@ -1020,54 +1021,24 @@ const INITIAL_COUNT = 4;
   );
 }
 
-.empty-icon {
-  display: grid;
-  place-items: center;
 
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 22px;
 
-  border-radius: 50%;
-  background: rgba(107, 163, 214, 0.10);
-}
 
-.empty-icon svg {
-  width: 24px;
-  height: 24px;
-
-  fill: none;
-  stroke: #6ba3d6;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 .empty-label {
   display: block;
   margin-bottom: 10px;
 
-  color: #6ba3d6;
+  color: var(--blue-brighter);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.projects-empty h3 {
-  margin: 0 0 14px;
-  font-size: clamp(22px, 3vw, 26px);
-  font-weight: 700;
-}
 
-.projects-empty p {
-  max-width: 650px;
-  margin: 0 auto;
 
-  color: #a5b4c7;
-  font-size: 14px;
-  line-height: 1.8;
-}
+
 
 /* ==========================================
    TABLET
@@ -1165,6 +1136,8 @@ const INITIAL_COUNT = 4;
 
   .mockup-browser,
   .mockup-phone,
+  .mobile-device,
+  .project-card:hover .mobile-device,
   .project-card:hover .mockup-browser,
   .project-card:hover .mockup-phone {
     transform: none;
@@ -1219,6 +1192,15 @@ const INITIAL_COUNT = 4;
   }
 }
 
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .project-actions {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
 /* ==========================================
    REDUCED MOTION
 ========================================== */
@@ -1230,11 +1212,35 @@ const INITIAL_COUNT = 4;
   .mockup-phone,
   .mobile-device,
   .project-btn,
-  .project-btn svg,
+  .project-btn :global(svg),
   .view-more-btn,
-  .view-more-btn .more-chevron {
+  .view-more-btn :global(.more-chevron) {
     transition: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mockup-browser,
+  .mockup-phone,
+  .mobile-device,
+  .project-card:hover .mockup-browser,
+  .project-card:hover .mockup-phone,
+  .project-card:hover .mobile-device,
+  .project-btn:hover :global(svg) {
+    transform: none;
+  }
+}
+/* Screen-reader-only link context (global utility fallback). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 </style>
 
@@ -1310,16 +1316,35 @@ const INITIAL_COUNT = 4;
         if (label) {
           label.textContent = expanded
             ? `View More Projects (${extraCards.length})`
-            : 'Show Fewer Projects';
+            : 'Show Less Projects';
         }
 
         if (expanded) {
-          const list = panel.querySelector('.projects-list');
+          // Collapse and return to the Projects section
+          const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
 
-          list?.scrollIntoView({
-            behavior: 'auto',
+          const heading = section.querySelector<HTMLElement>('h2');
+
+          if (heading) {
+            heading.setAttribute('tabindex', '-1');
+            heading.focus({ preventScroll: true });
+          }
+
+          section.scrollIntoView({
+            behavior: reducedMotion ? 'instant' : 'smooth',
             block: 'start'
           });
+
+        } else {
+          // Focus the first newly revealed project
+          const first = extraCards[0]?.querySelector<HTMLElement>('h3');
+
+          if (first) {
+            first.setAttribute('tabindex', '-1');
+            first.focus();
+          }
         }
       });
     });

@@ -1,17 +1,265 @@
-<header>
-  <nav>
-    <div class="logo">LR</div>
-    <div class="nav-links">
-      <a href="#home" class="active">Home</a>
-      <a href="#about">About Me</a>
-      <a href="#projects">My Projects</a>
-      <a href="#experience">My Experience</a>
-      <a href="#contact">Contact Me</a>
-    </div>
-     <div class="toolbar-phone">
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M0 1H16M0 6H16M0 11H16" stroke="#f3f1ea" stroke-width="1.4"/></svg>
+---
+import { Menu } from '@lucide/astro';
+
+const links = [
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About Me' },
+  { href: '#projects', label: 'My Projects' },
+  { href: '#development-process', label: 'My Approach' },
+  { href: '#contact', label: 'Contact Me' }
+];
+---
+
+<header class="site-header">
+
+  <nav class="header-nav wrap" aria-label="Main navigation">
+
+    <!-- Logo -->
+
+    <a
+      href="#home"
+      class="logo"
+      aria-label="Portfolio home"
+    >
+      LR
+    </a>
+
+    <!-- Desktop navigation -->
+
+    <ul class="nav-links" role="list">
+
+      {links.map((link, index) => (
+        <li>
+          <a
+            href={link.href}
+            class={index === 0 ? 'active' : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+
+    </ul>
+
+    <!-- Mobile navigation toggle -->
+
+    <div class="toolbar-phone">
+
+      <button
+        type="button"
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobilePanel"
+      >
+        <Menu
+          size={24}
+          stroke-width={1.5}
+          aria-hidden="true"
+          focusable="false"
+        />
       </button>
+
     </div>
+
   </nav>
+
 </header>
+
+<style>
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+
+  background: var(--bg-hero);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding-block: 16px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 46px;
+
+  width: 46px;
+  height: 46px;
+
+  background: #000;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+
+  color: #fff;
+
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+
+  box-shadow: 0 0 18px rgba(74, 128, 181, 0.5);
+}
+
+
+/* =========================================================
+   DESKTOP NAVIGATION
+========================================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 38px;
+
+  margin: 0 0 0 auto;
+  padding: 0;
+
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  color: var(--text-bright);
+
+  font-size: 0.84375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-links a[aria-current="location"] {
+  color: var(--blue-brighter);
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.toolbar-phone {
+  display: none;
+}
+
+.menu-btn {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  color: var(--text-bright);
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: var(--border-soft);
+  color: var(--blue-brighter);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .nav-links {
+    gap: 24px;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .toolbar-phone {
+    display: flex;
+    align-items: center;
+
+    margin-left: auto;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .header-nav {
+    padding-block: 12px;
+  }
+
+  .logo {
+    flex-basis: 44px;
+
+    width: 44px;
+    height: 44px;
+
+    font-size: 0.8125rem;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nav-links a,
+  .menu-btn {
+    transition: none;
+  }
+
+}
+
+</style>

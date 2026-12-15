@@ -1,127 +1,218 @@
 ---
-import { CodeXml, PanelsTopLeft, Box } from "@lucide/astro";
+import { CodeXml, PanelsTopLeft, Box } from '@lucide/astro';
 
 const skills = [
   {
     icon: CodeXml,
-    title: "Frontend Development",
+    title: 'Frontend Development',
     description:
-      "Building responsive websites and interfaces using HTML, CSS, JavaScript, Astro, Vue and modern frontend tools."
+      'Building responsive websites and interfaces using HTML, CSS, JavaScript, Astro, Vue and modern frontend tools.'
   },
   {
     icon: PanelsTopLeft,
-    title: "UI / UX Design",
+    title: 'UI / UX Design',
     description:
-      "Designing intuitive layouts with a focus on usability, accessibility, navigation and consistent experiences."
+      'Designing intuitive layouts with a focus on usability, accessibility, navigation and consistent experiences.'
   },
   {
     icon: Box,
-    title: "2D / 3D Graphics",
+    title: '2D / 3D Graphics',
     description:
-      "Creating digital artwork, visual assets and 3D models using Krita and Blender."
+      'Creating digital artwork, visual assets and 3D models using Krita and Blender.'
   }
 ];
 ---
 
-<div class="skills-list">
+<ul class="skills-list" role="list">
+
   {skills.map((skill) => {
     const Icon = skill.icon;
 
     return (
-      <div class="skill-item">
+      <li class="skill-item">
+
         <div class="skill-icon" aria-hidden="true">
-          <Icon size={24} stroke-width={1.5} />
+
+          <Icon
+            size={24}
+            stroke-width={1.5}
+            focusable="false"
+          />
+
         </div>
 
         <div class="skill-content">
+
           <h3>{skill.title}</h3>
+
           <p>{skill.description}</p>
+
         </div>
-      </div>
+
+      </li>
     );
   })}
-</div>
 
+</ul>
 
 <style>
-  .skills-list {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+
+/* =========================================================
+   SKILLS LIST
+========================================================= */
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+
+/* =========================================================
+   SKILL ITEM
+========================================================= */
+
+.skill-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+
+  min-width: 0;
+  padding-block: 1.5rem;
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.skill-item:first-child {
+  padding-top: 0;
+}
+
+.skill-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   SKILL ICON
+========================================================= */
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 48px;
+
+  width: 48px;
+  height: 48px;
+
+  color: var(--blue-brighter);
+
+  background: rgba(107, 163, 214, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+
+  .skill-item:hover .skill-icon {
+    background: rgba(107, 163, 214, 0.16);
+    border-color: var(--blue-brighter);
   }
+
+}
+
+
+/* =========================================================
+   SKILL CONTENT
+========================================================= */
+
+.skill-content {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.skill-content h3 {
+  margin: 0 0 0.5rem;
+  color: var(--text-bright);
+}
+
+.skill-content p {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
 
   .skill-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid rgba(107, 163, 214, 0.16);
-  }
-
-  .skill-item:first-child {
-    padding-top: 0;
-  }
-
-  .skill-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    gap: 1rem;
+    padding-block: 1.25rem;
   }
 
   .skill-icon {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #6ba3d6;
-    background: rgba(107, 163, 214, 0.08);
-    border: 1px solid rgba(107, 163, 214, 0.2);
-    border-radius: 5px;
-  }
+    flex-basis: 42px;
 
-  .skill-content {
-    flex: 1;
-    min-width: 0;
+    width: 42px;
+    height: 42px;
   }
 
   .skill-content h3 {
-    margin: 0 0 0.5rem;
-    color: #f1f5fa;
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 1rem;
   }
 
-  .skill-content p {
-    margin: 0;
-    color: #a6b4c5;
-    font-size: 0.9rem;
-    line-height: 1.7;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .skill-icon {
+    transition: none;
   }
 
-  .skill-item:hover .skill-icon {
-    border-color: rgba(107, 163, 214, 0.45);
-    background: rgba(107, 163, 214, 0.16);
+}
+
+
+/* =========================================================
+   HIGH CONTRAST
+========================================================= */
+
+@media (forced-colors: active) {
+
+  .skill-icon {
+    color: CanvasText;
+    border-color: CanvasText;
   }
 
-  @media (max-width: 575px) {
-    .skill-item {
-      gap: 1rem;
-      padding: 1.25rem 0;
-    }
-
-    .skill-icon {
-      width: 42px;
-      height: 42px;
-      flex-basis: 42px;
-    }
-
-    .skill-content h3 {
-      font-size: 1rem;
-    }
-
-    .skill-content p {
-      font-size: 0.85rem;
-    }
+  .skill-item {
+    border-color: CanvasText;
   }
+
+}
+
 </style>

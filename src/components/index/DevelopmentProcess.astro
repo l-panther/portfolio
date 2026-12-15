@@ -1,0 +1,292 @@
+---
+import {
+  ClipboardCheck,
+  PenTool,
+  CodeXml,
+  ShieldCheck
+} from '@lucide/astro';
+
+const steps = [
+  {
+    number: '01',
+    icon: ClipboardCheck,
+    title: 'Research & Planning',
+    description: 'Understanding requirements, audiences and project objectives.'
+  },
+  {
+    number: '02',
+    icon: PenTool,
+    title: 'Design & Prototyping',
+    description: 'Exploring concepts, wireframes and intuitive user interfaces.'
+  },
+  {
+    number: '03',
+    icon: CodeXml,
+    title: 'Development',
+    description: 'Building responsive, accessible and maintainable experiences.'
+  },
+  {
+    number: '04',
+    icon: ShieldCheck,
+    title: 'Testing & Deployment',
+    description: 'Evaluating accessibility, functionality and performance.'
+  }
+];
+---
+
+<section
+  id="development-process"
+  class="development-process"
+  aria-labelledby="process-title"
+>
+
+  <div class="process-container wrap">
+
+    <!-- Section heading -->
+
+    <div class="sec-head">
+
+      <span class="eyebrow reveal">
+        My Approach
+      </span>
+
+      <h2 id="process-title" class="reveal">
+        Development <span class="glow-blue">Process</span>
+      </h2>
+
+      <p class="reveal">
+        From initial concept to a finished digital experience.
+      </p>
+
+    </div>
+
+    <!-- Development stages -->
+
+    <ol class="process-steps" role="list">
+
+      {steps.map((step, index) => {
+        const Icon = step.icon;
+
+        return (
+          <li
+            class="process-step reveal"
+            style={`--d: ${index * 0.08}s`}
+          >
+
+            <div class="process-icon" aria-hidden="true">
+              <Icon
+                size={28}
+                stroke-width={1.5}
+                focusable="false"
+              />
+            </div>
+
+            <span
+              class="process-number"
+              aria-hidden="true"
+            >
+              {step.number}
+            </span>
+
+            <h3>{step.title}</h3>
+
+            <p>{step.description}</p>
+
+          </li>
+        );
+      })}
+
+    </ol>
+
+  </div>
+
+</section>
+
+<style>
+
+/* =========================================================
+   PROCESS LAYOUT
+========================================================= */
+
+.process-container {
+  min-width: 0;
+}
+
+.process-steps {
+  --step-gap: 24px;
+  --icon-size: 64px;
+
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--step-gap);
+
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+
+/* =========================================================
+   CONNECTING LINE
+========================================================= */
+
+.process-steps::before {
+  content: "";
+
+  position: absolute;
+  top: calc(var(--icon-size) / 2);
+
+  left: calc((100% - 3 * var(--step-gap)) / 8);
+  right: calc((100% - 3 * var(--step-gap)) / 8);
+
+  border-top: 1px dashed rgba(107, 163, 214, 0.4);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   PROCESS STEP
+========================================================= */
+
+.process-step {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   PROCESS ICON
+========================================================= */
+
+.process-icon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: var(--icon-size);
+  height: var(--icon-size);
+
+  margin-bottom: 16px;
+
+  color: var(--blue-brighter);
+  background: var(--bg-light);
+
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+
+  box-shadow: 0 0 16px rgba(107, 163, 214, 0.08);
+}
+
+
+/* =========================================================
+   PROCESS NUMBER
+========================================================= */
+
+.process-number {
+  color: var(--blue-brighter);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   PROCESS CONTENT
+========================================================= */
+
+.process-step h3 {
+  margin: 8px 0;
+
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.process-step p {
+  max-width: 240px;
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 0.875rem;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px var(--step-gap);
+  }
+
+  .process-steps::before {
+    display: none;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .process-steps {
+    --icon-size: 54px;
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .process-icon {
+    margin-bottom: 12px;
+  }
+
+  .process-step h3 {
+    font-size: 0.95rem;
+  }
+
+  .process-step p {
+    max-width: 280px;
+  }
+
+}
+
+
+/* =========================================================
+   HIGH CONTRAST
+========================================================= */
+
+@media (forced-colors: active) {
+
+  .process-icon {
+    border-color: CanvasText;
+  }
+
+  .process-steps::before {
+    border-color: CanvasText;
+  }
+
+}
+
+</style>
