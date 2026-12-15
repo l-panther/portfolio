@@ -1,24 +1,43 @@
 ---
+import '../styles/normalize.css';
 import '../styles/global-index.css';
 
 import Layout from '../layouts/Layout.astro';
+
 import Header from '../components/index/Header.astro';
 import Panel from '../components/index/Panel.astro';
 import Hero from '../components/index/Hero.astro';
-import Projects from '../components/index/Projects.astro';
 import About from '../components/index/About.astro';
-import Experience from '../components/index/Experience.astro';
+import Projects from '../components/index/Projects.astro';
+import DevelopmentProcess from '../components/index/DevelopmentProcess.astro';
 import Contact from '../components/index/Contact.astro';
 import Footer from '../components/index/Footer.astro';
 ---
 
 <Layout>
+
+  <a href="#main-content" class="skip-link">
+    Skip to main content
+  </a>
+
   <Header />
+
   <Panel />
-  <Hero />
-  <About />
-  <Projects />
-  <Experience />
-  <Contact />
+
+  <main id="main-content" tabindex="-1">
+
+    <Hero />
+
+    <About />
+
+    <Projects />
+
+    <DevelopmentProcess />
+
+    <Contact />
+
+  </main>
+
   <Footer />
+
 </Layout>
