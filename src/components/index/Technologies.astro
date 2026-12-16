@@ -63,6 +63,170 @@ const technologies = [
   width: 100%;
   min-width: 0;
 
+  padding-top: 68px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.technologies-heading {
+  margin: 0 0 24px;
+}
+
+
+/* RESPONSIVE GRID */
+
+.technologies-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(96px, 1fr));
+
+  gap: 16px 2px;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+
+/* TECHNOLOGY ITEM */
+
+.technology {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 0;
+  text-align: center;
+}
+
+
+/* ICON */
+
+.technology-icon {
+  display: block;
+  flex-shrink: 0;
+
+  width: var(--technology-icon-size);
+  height: var(--technology-icon-size);
+
+  object-fit: contain;
+
+  filter: grayscale(50%);
+}
+
+.technology-icon:hover {
+  filter: grayscale(0);
+}
+
+
+/* LABEL */
+
+.technology-name {
+  color: var(--text);
+
+  font-size: 0.7rem;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .technologies {
+    --technology-icon-size: 44px;
+    padding-top: 24px;
+  }
+
+  .technologies-heading {
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+  }
+
+  .technologies-grid {
+    grid-template-columns:
+      repeat(auto-fill, minmax(68px, 1fr));
+
+    gap: 12px 6px;
+  }
+
+  .technology-name {
+    font-size: 0.75rem;
+  }
+
+}
+</style>---
+const base = import.meta.env.BASE_URL;
+
+const technologies = [
+  { name: 'HTML5', image: 'HTML.webp' },
+  { name: 'CSS3', image: 'CSS.webp' },
+  { name: 'JavaScript', image: 'JavaScript.webp' },
+  { name: 'PHP', image: 'PHP.webp' },
+  { name: 'Astro', image: 'Astro.webp' },
+  { name: 'Vue', image: 'Vue.webp' },
+  { name: 'Nuxt', image: 'Nuxt.webp' },
+  { name: 'JSON', image: 'Json.webp' },
+  { name: 'Bootstrap', image: 'Bootstrap.webp' },
+  { name: 'Ionic', image: 'Ionic.webp' },
+  { name: 'Capacitor', image: 'Capacitor.webp' },
+  { name: 'Git', image: 'Git.webp' },
+  { name: 'GitHub', image: 'Github.webp' },
+  { name: 'VS Code', image: 'Vscode.webp' },
+  { name: 'Krita', image: 'Krita.webp' },
+  { name: 'Blender', image: 'Blender.webp' }
+];
+---
+
+<div class="technologies">
+
+  <h3 class="technologies-heading reveal">
+    Technologies &amp; Tools
+  </h3>
+
+  <ul class="technologies-grid" role="list">
+
+    {technologies.map((technology, index) => (
+      <li
+        class="technology reveal"
+        style={`--d: ${(index % 8) * 0.04}s`}
+      >
+
+        <img
+          class="technology-icon"
+          src={`${base}assets/images/technologies/${technology.image}`}
+          alt=""
+          width="36"
+          height="36"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <span class="sr-only">
+          {technology.name}
+        </span>
+
+      </li>
+    ))}
+
+  </ul>
+
+</div>
+
+<style>
+  .technologies {
+  --technology-icon-size: 66px;
+
+  width: 100%;
+  min-width: 0;
+
   padding-top: 28px;
   border-top: 1px solid var(--border-soft);
 }
