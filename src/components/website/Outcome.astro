@@ -1,19 +1,21 @@
 ---
 import type { Website } from '../../types/website';
+import { ArrowUpRight, ExternalLink, CodeXml } from '@lucide/astro';
 
 const { project } = Astro.props as { project: Website };
 ---
 
 <section class="split-sec" id="outcome">
-  <div class="split-grid">
+  <div class="wrap split-grid">
     <div class="reveal">
-      <h2>Technology <span class="accent">Used</span></h2>
+      <span class="eyebrow">Development</span>
+      <h2>Building the <span class="accent">experience</span></h2>
        {project.development.map((develop) => (
         <p>
           {develop}
         </p>
     ))}
-    <p style="margin-top:20px;font-weight:600;color:var(--ink);">The core stack includes:</p>
+    <p class="stack-heading">The core stack includes:</p>
       <div class="stack-icons">
         {project.technologies.map((technology) => (
           <div class="chip">
@@ -28,13 +30,14 @@ const { project } = Astro.props as { project: Website };
         ))}
       </div>
     </div>
- <div class="outcome-col reveal" style="--d:.1s">
+  <div class="outcome-col reveal" style="--d:.1s">
+   <span class="eyebrow">Testing &amp; Deployment</span>
 
-  <h2>The <span class="accent">Outcome</span></h2>
+    <h2>The <span class="accent">Outcome</span></h2>
 
-  {project.outcome.map((output) => (
-    <p>{output}</p>
-  ))}
+    {project.outcome.map((output) => (
+      <p>{output}</p>
+    ))}
 
   <div class="outcome-actions">
 
@@ -47,6 +50,7 @@ const { project } = Astro.props as { project: Website };
         class="btn btn-fill"
       >
         {project.originalSite?.url ? 'View Redesign' : 'View Site'}
+        <ExternalLink size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
       </a>
     )}
 
@@ -59,6 +63,7 @@ const { project } = Astro.props as { project: Website };
         class="btn btn-outline"
       >
         Original Site
+        <ExternalLink size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
       </a>
     )}
 
@@ -71,6 +76,7 @@ const { project } = Astro.props as { project: Website };
         class="btn btn-outline"
       >
         GitHub
+        <CodeXml size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
       </a>
     )}
 

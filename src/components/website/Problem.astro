@@ -6,7 +6,8 @@ const { project } = Astro.props as { project: Website };
 
 <section class="stat-sec">
   <div class="wrap">
-    <h2 class="reveal">The <span class="accent">Problem</span></h2>
+    <span class="eyebrow">Research</span>
+    <h2 class="reveal">Identifying the <span class="accent"> Problem</span></h2>
     {project.problem.map((issue, index) => (
     <p 
         class="reveal" 
@@ -20,7 +21,8 @@ const { project } = Astro.props as { project: Website };
 
 <section class="stat-sec" style="padding-top:0;">
   <div class="wrap">
-    <h2 class="reveal">The <span class="accent">Solution</span></h2>
+    <span class="eyebrow">Planning</span>
+    <h2 class="reveal">Defining the <span class="accent">Solution</span></h2>
     {project.solution.map((solve, index) => (
     <p 
         class="reveal" 
