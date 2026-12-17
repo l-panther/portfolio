@@ -58,7 +58,7 @@ const technologies = [
 
 <style>
   .technologies {
-  --technology-icon-size: 66px;
+  --technology-icon-size: 56px;
 
   width: 100%;
   min-width: 0;
@@ -80,7 +80,7 @@ const technologies = [
   grid-template-columns:
     repeat(auto-fill, minmax(96px, 1fr));
 
-  gap: 16px 2px;
+  gap: 16px 0;
 
   width: 100%;
 
@@ -116,7 +116,10 @@ const technologies = [
 
   object-fit: contain;
 
-  filter: grayscale(50%);
+  filter: grayscale(40%);
+  border: 1px solid var(--blue-brighter);
+  border-radius: 999px;
+  padding: 10px;
 }
 
 .technology-icon:hover {

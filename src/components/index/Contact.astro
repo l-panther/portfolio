@@ -5,13 +5,15 @@
 >
   <div class="contact-grid wrap">
     <div class="contact-left reveal left">
-      <h2 class="contact-heading">Let's <span class="glow-blue">Work</span> Together</h2>
+       <span class="eyebrow">Contact Me</span>
+
+      <h2 id="contact-heading" class="contact-heading">Let's <span class="glow-blue">Work</span> Together</h2>
       <p>I'm open to freelance work, collaborations, or full-time roles. If you have an idea or project, let's talk.</p>
       <ul class="contact-links">
 
         <!-- Email -->
         <li>
-          <a href="mailto:leroy_rus@hotmail.com">
+          <a href="mailto:mail@hotmail.com">
             <span class="ic">
               <svg
                 viewBox="0 0 24 24"
@@ -30,7 +32,7 @@
         <!-- LinkedIn -->
         <li>
           <a
-            href="https://linkedin.com/in/leroy-russell-painter-web-2d3d"
+            href="https://linkedin.com/in/painter-web-2d3d"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -114,6 +116,8 @@
           type="email"
           maxlength="254"
           autocomplete="email"
+          aria-describedby="emailError"
+          aria-invalid="false"
           required
         >
       
@@ -564,6 +568,16 @@
     // ---------------------------------
     // CLEAR VALIDATION ERRORS
     // ---------------------------------
+    function clearErrors() {
+      [nameInput, emailInput, messageInput].forEach(input => {
+        input.classList.remove("invalid");
+        input.setAttribute("aria-invalid", "false");
+      });
+      [nameError, emailError, messageError].forEach(error => {
+        error.textContent = "";
+      });
+    }
+
     function validateForm() {
       clearErrors();
 
@@ -608,50 +622,6 @@
       // Focus the first invalid field
       if (!valid) {
         form.querySelector('[aria-invalid="true"]')?.focus();
-      }
-
-      return valid;
-    }
-
-
-    // ---------------------------------
-    // VALIDATE FORM
-    // ---------------------------------
-    function validateForm() {
-      clearErrors();
-
-      let valid = true;
-
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const message = messageInput.value.trim();
-
-      // Name
-      if (name.length < 2) {
-        nameError.textContent = "Please enter your name.";
-        nameInput.classList.add("invalid");
-        valid = false;
-      }
-
-      // Email
-      if (!email) {
-        emailError.textContent = "Please enter your email address.";
-        emailInput.classList.add("invalid");
-        valid = false;
-
-      } else if (!emailInput.validity.valid) {
-        emailError.textContent = "Please enter a valid email address.";
-        emailInput.classList.add("invalid");
-        valid = false;
-      }
-
-      // Message
-      if (message.length < 10) {
-        messageError.textContent =
-          "Please enter at least 10 characters.";
-
-        messageInput.classList.add("invalid");
-        valid = false;
       }
 
       return valid;
@@ -813,7 +783,7 @@
       input.addEventListener("input", () => {
 
         input.classList.remove("invalid");
-        input.removeAttribute("aria-invalid");
+        input.setAttribute("aria-invalid", "false");
 
         const error = input
           .closest(".field")

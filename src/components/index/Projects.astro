@@ -132,53 +132,53 @@ const originalUrl = (value: unknown): string => {
                   <p class="project-description">
                     {item.description}
                   </p>
-<div class="project-actions">
+                  <div class="project-actions">
 
-  <!-- LIVE WEBSITE / REDESIGN -->
-  {item.link && item.link !== '#' && (
-    <a
-      href={item.link}
-      class="project-btn project-btn-primary"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {originalUrl(item.originalSite)
-        ? 'View Redesign'
-        : 'View Site'}
-      <span class="sr-only"> — {item.title} (opens in a new tab)</span>
+                    <!-- LIVE WEBSITE / REDESIGN -->
+                    {item.link && item.link !== '#' && (
+                      <a
+                        href={item.link}
+                        class="btn project-btn project-btn-primary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {originalUrl(item.originalSite)
+                          ? 'View Redesign'
+                          : 'View Site'}
+                        <span class="sr-only"> — {item.title} (opens in a new tab)</span>
 
-      <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
-    </a>
-  )}
+                        <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
+                      </a>
+                    )}
 
-  <!-- ORIGINAL WEBSITE -->
-  {originalUrl(item.originalSite) && (
-    <a
-      href={originalUrl(item.originalSite)}
-      class="project-btn project-btn-outline"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Original Site
-      <span class="sr-only"> — {item.title} (opens in a new tab)</span>
+                    <!-- ORIGINAL WEBSITE -->
+                    {originalUrl(item.originalSite) && (
+                      <a
+                        href={originalUrl(item.originalSite)}
+                        class="btn project-btn project-btn-outline"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Original Site
+                        <span class="sr-only"> — {item.title} (opens in a new tab)</span>
 
-      <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
-    </a>
-  )}
+                        <ArrowUpRight size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
+                      </a>
+                    )}
 
-  <!-- CASE STUDY -->
-  <a
-    href={`${base}website/${item.slug}`}
-    class="project-btn project-btn-outline"
-    data-direction="enter"
-  >
-    View Case Study
-    <span class="sr-only"> — {item.title}</span>
+                    <!-- CASE STUDY -->
+                    <a
+                      href={`${base}website/${item.slug}`}
+                      class="btn project-btn project-btn-outline"
+                      data-direction="enter"
+                    >
+                      Case Study
+                      <span class="sr-only"> — {item.title}</span>
 
-    <FileText size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
-  </a>
+                      <FileText size={17} stroke-width={1.8} aria-hidden="true" focusable="false" />
+                    </a>
 
-</div>
+                  </div>
                 </div>
 
               </article>
@@ -191,7 +191,7 @@ const originalUrl = (value: unknown): string => {
             <div class="projects-more">
               <button
                 type="button"
-                class="view-more-btn"
+                class="btn view-more-btn"
                 aria-expanded="false"
                 aria-controls={websiteProjects.slice(INITIAL_COUNT).map((_, index) => `project-websites-${index + INITIAL_COUNT}`).join(" ")}
               >
@@ -414,7 +414,8 @@ const originalUrl = (value: unknown): string => {
   border-radius: 8px;
 
   color: var(--text);
-  font: inherit;
+  font-family: var(--font-handwriting3);
+  text-transform: uppercase;
   font-size: 14px;
   font-weight: 600;
 
@@ -479,7 +480,7 @@ const originalUrl = (value: unknown): string => {
   align-items: center;
   gap: clamp(32px, 5vw, 64px);
 
-  padding: 18px;
+  padding: 18px 18px 60px;
 
   overflow: visible;
   border-bottom: 1px solid var(--border-soft);
@@ -666,7 +667,8 @@ const originalUrl = (value: unknown): string => {
   margin-bottom: 15px;
 
   color: var(--blue-brighter);
-  font-size: 12px;
+  font-family: var(--font-handwriting3);
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -674,9 +676,9 @@ const originalUrl = (value: unknown): string => {
 
 .project-content h3 {
   margin: 0 0 18px;
-
   color: var(--text-bright);
-  font-size: clamp(25px, 3vw, 36px);
+  font-family: var(--font-heading);
+  font-size: clamp(25px, 3vw, 26px);
   font-weight: 700;
   line-height: 1.2;
 
@@ -714,18 +716,11 @@ const originalUrl = (value: unknown): string => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
   width: 100%;
-  min-height: 44px;
-  padding: 12px 18px;
 
   border: 1px solid transparent;
-  border-radius: 8px;
-
-  font-size: 13px;
   font-weight: 600;
-  line-height: 1.4;
 
   text-decoration: none;
   text-align: center;
@@ -911,9 +906,10 @@ const originalUrl = (value: unknown): string => {
   border-radius: 5px;
 
   color: var(--blue-brighter);
-  font: inherit;
+  font-family: var(--font-handwriting3);
   font-size: 13px;
   font-weight: 600;
+  width: 50%;
 
   cursor: pointer;
 
@@ -1054,7 +1050,7 @@ const originalUrl = (value: unknown): string => {
   }
 
   .project-content h3 {
-    font-size: 27px;
+    font-size: 1.5rem;
     margin-bottom: 15px;
   }
 
@@ -1068,10 +1064,6 @@ const originalUrl = (value: unknown): string => {
     margin-top: 24px;
   }
 
-  .project-btn {
-    padding: 11px 14px;
-    font-size: 12px;
-  }
 }
 
 /* ==========================================
@@ -1111,7 +1103,7 @@ const originalUrl = (value: unknown): string => {
   }
 
   .project-content h3 {
-    font-size: 27px;
+    font-size: 1.25rem;
   }
 
 
@@ -1165,21 +1157,12 @@ const originalUrl = (value: unknown): string => {
     gap: 55px;
   }
 
-  .project-content h3 {
-    font-size: 25px;
-  }
-
   .project-description {
     font-size: 14px;
   }
 
   .project-actions {
     gap: 10px;
-  }
-
-  .project-btn {
-    padding: 11px 14px;
-    font-size: 12px;
   }
 
   .projects-empty {
