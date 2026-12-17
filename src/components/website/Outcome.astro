@@ -5,7 +5,7 @@ import { ArrowUpRight, ExternalLink, CodeXml } from '@lucide/astro';
 const { project } = Astro.props as { project: Website };
 ---
 
-<section class="split-sec" id="outcome">
+<section class="split-sec">
   <div class="wrap split-grid">
     <div class="reveal">
       <span class="eyebrow">Coding &amp; Development</span>
@@ -30,7 +30,7 @@ const { project } = Astro.props as { project: Website };
         ))}
       </div>
     </div>
-  <div class="outcome-col reveal" style="--d:.1s">
+  <div id="outcome" class="outcome-col reveal" style="--d:.1s">
    <span class="eyebrow">Testing &amp; Deployment</span>
 
     <h2>The <span class="accent">Outcome</span></h2>
