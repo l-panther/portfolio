@@ -42,6 +42,10 @@
   --font-heading: 'Poppins', sans-serif;
   --font-logo: 'Bricolage Grotesque', sans-serif;
   --font-handwriting: 'Caveat', cursive;
+  --font-handwriting2: 'Kalam', cursive;
+  --font-handwriting3: 'Patrick Hand', cursive;
+  --font-handwriting4: 'Dancing Script', cursive;
+  --font-handwriting5: 'Caveat', cursive;
 
   /* Layout */
 
@@ -224,6 +228,7 @@ h3 {
   font-weight: 600;
   line-height: 1.5;
   text-transform: uppercase;
+  font-family: var(--font-handwriting3);
 }
 
 h4 {
@@ -288,7 +293,8 @@ h1 .glow-blue {
 
   color: var(--blue-brighter);
 
-  font-size: 0.75rem;
+  font-family: var(--font-handwriting3);
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -358,7 +364,7 @@ section {
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
 
-  font-family: inherit;
+  font-family: var(--font-handwriting3);
   font-size: 0.84375rem;
   font-weight: 600;
   line-height: 1.4;
